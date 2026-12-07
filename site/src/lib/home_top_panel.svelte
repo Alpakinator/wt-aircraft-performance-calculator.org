@@ -16,8 +16,8 @@
 
 	<a
 		id="github_button"
-		title="Calculating Scripts GitHub Repository"
-		href="https://github.com/Alpakinator/wt-aircraft-performance-calculator"
+		title="GitHub repository"
+		href="https://github.com/Alpakinator/wt-aircraft-performance-calculator.org"
 		target="_blank"
 		rel="noopener noreferrer"
 	>
