@@ -6,29 +6,15 @@ const config = {
 	preprocess: vitePreprocess(),
 
 	kit: {
-		adapter: adapter({ fallback: '404.html' }),
-
-		paths: {
-			base: process.argv.includes('dev') ? '' : process.env.BASE_PATH
+		// Served from the root of the custom domain (wtapc.org), so no base path.
+		adapter: adapter({ fallback: '404.html', precompress: false }),
+		// Absolute asset URLs: needed for the 404.html fallback, which can be served at any depth.
+		paths: { relative: false },
+		alias: {
+			// Generated data shared with the Python pipeline (../data in the monorepo)
+			$data: '../data'
 		}
 	}
-	// adapter-auto only supports some environments, see https://kit.svelte.dev/docs/adapter-auto for a list.
-	// If your environment is not supported or you settled on a specific environment, switch out the adapter.
-	// See https://kit.svelte.dev/docs/adapters for more information about adapters.
 };
 
 export default config;
-
-// export default {
-// 	kit: {
-// 		adapter: adapter({
-// 			// default options are shown. On some platforms
-// 			// these options are set automatically — see below
-// 			pages: 'build',
-// 			assets: 'build',
-// 			fallback: undefined,
-// 			precompress: false,
-// 			strict: true
-// 		})
-// 	}
-// };

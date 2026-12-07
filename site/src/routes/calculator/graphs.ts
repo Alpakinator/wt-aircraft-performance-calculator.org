@@ -1,16 +1,18 @@
-import Plotly from 'plotly.js-dist';
+import { loadPlotly, loadPlotly3D, purgePlot } from '$lib/plotly';
 import { rameffect_er } from '$lib/pressure_density_ram.js';
 import { Atmosphere } from '$lib/atmosphere.js';
 import { cacheFetch } from '$lib/cache';
 import { DEFAULT_FUEL_PERCENT } from '$lib/calculator_defaults';
 import { getFmJsonUrl } from '$lib/fm_data_url';
-import planeversions from '$lib/oldest_same_fm_dict.json';
+import planeversions from '$data/names/oldest_same_fm_dict.json';
 import {
 	calculateEnginecount,
 	collectInterval,
 	createPowerMatrix
 } from './engine_power';
 
+// Set by makeGraphFromForm once the (lazily loaded) Plotly bundle is ready.
+let Plotly: any = null;
 let hoverstyle = 'x';
 let sliderChangeListener: ((event: any) => void) | null = null;
 const USE_CALCULATED_GRAPH_MIN = false;
@@ -684,8 +686,10 @@ export async function makeGraphFromForm(
 	colour_set,
 	bg_col
 ) {
+	// Start downloading Plotly right away so it arrives in parallel with the FM files.
+	const plotlyReady = graph_d === '3D' ? loadPlotly3D() : loadPlotly();
 	if (chosenplanes.length === 0) {
-		Plotly.purge('graphid');
+		purgePlot('graphid');
 		return;
 	}
 
@@ -703,7 +707,7 @@ export async function makeGraphFromForm(
 	}
 
 	if (vs_mode && chosenplanes.length !== 2) {
-		Plotly.purge('graphid');
+		purgePlot('graphid');
 		return;
 	}
 
@@ -814,7 +818,7 @@ export async function makeGraphFromForm(
 	);
 
 	if (selectedPlaneData.length === 0) {
-		Plotly.purge('graphid');
+		purgePlot('graphid');
 		return;
 	}
 
@@ -1075,7 +1079,7 @@ export async function makeGraphFromForm(
 	}
 
 	if (allPowerMatrices.length === 0) {
-		Plotly.purge('graphid');
+		purgePlot('graphid');
 		return;
 	}
 
@@ -1092,13 +1096,15 @@ export async function makeGraphFromForm(
 		);
 
 		if (!vsResult) {
-			Plotly.purge('graphid');
+			purgePlot('graphid');
 			return;
 		}
 
 		matricesForPlot = vsResult.matrices;
 		vsLabel = vsResult.label;
 	}
+
+	Plotly = await plotlyReady;
 
 	if (graph_d === '3D') {
 		plotly_generator_3d(
@@ -1610,7 +1616,7 @@ function plotly_generator_3d(
 	}
 
 	if (traces.length === 0) {
-		Plotly.purge('graphid');
+		purgePlot('graphid');
 		return;
 	}
 
@@ -2022,7 +2028,7 @@ export function plotly_2D_generator(
 				y: traceData.y,
 				mode: 'lines',
 				line: { width: 2, shape: 'linear', dash: dashStyle },
-				type: 'linegl',
+				type: 'scatter',
 				name: displayName,
 				marker: { color: traceColor },
 				hoverinfo: 'x+y+text',
@@ -2035,7 +2041,7 @@ export function plotly_2D_generator(
 				x: traceData.y,
 				mode: 'lines',
 				line: { width: 2, shape: 'linear', dash: dashStyle },
-				type: 'linegl',
+				type: 'scatter',
 				name: displayName,
 				marker: { color: traceColor },
 				hoverinfo: 'x+y+text',
@@ -2331,7 +2337,7 @@ export function plotly_2D_generator(
 				y: 0.0015,
 				sizex: 0.11,
 				sizey: 0.11,
-				source: 'images/WTAPC_logo_nograph_text.png',
+				source: '/images/WTAPC_logo_nograph_text_512.png',
 				opacity: 0.5,
 				xanchor: 'left',
 				xref: 'paper',

@@ -43,7 +43,7 @@
 
 		<img
 			id="prop_eff_graph"
-			src="images/g-2_vs_spit.png"
+			src="/images/g-2_vs_spit.webp"
 			alt="Graph of power/weight of Bf 109 G-2 and Spitfire F Mk IX"
 		/>
 
@@ -121,7 +121,7 @@
 		propeller. To clarify this, take a look at these 4 graphs:
 		<img
 			id="prop_eff_graph"
-			src="images/g-6_vs_pyo.png"
+			src="/images/g-6_vs_pyo.webp"
 			alt="Graph of power/weight, prop efficiency, thrust/weight and climb rate of Bf 109 G-6 and VL Pyoremyrrsky"
 		/>
 

@@ -1,18 +1,21 @@
 <!-- I know the !important tags are terrible -->
 
 <script lang="ts">
-	import central_ingame_planes from '$lib/central-ingame_plane_names_piston_arr.json';
-	import image_names from '$lib/vehicle_image_names.json';
+	import image_names from '$data/names/vehicle_image_names.json';
 	import Svelecte from 'svelecte';
-	import planenames from './central-ingame_plane_names_arr.json';
-	import planeversions from './oldest_same_fm_dict.json';
-	import allversions from './all_versions_list.json';
+	import planenames from '$data/names/central-ingame_plane_names_arr.json';
+	import planeversions from '$data/names/oldest_same_fm_dict.json';
+	import allversions from '$data/names/all_versions_list.json';
 	import { Select, Button } from 'bits-ui';
 	import CuidaCaretDownOutline from '~icons/cuida/caret-down-outline';
 	import AlpaTooltip from '$lib/alpa-popover.svelte';
 	import AlpaSelect from '$lib/alpa-select.svelte';
 	import { DEFAULT_FUEL_PERCENT } from '$lib/calculator_defaults';
-	import { getFmJsonUrl } from '$lib/fm_data_url';
+	import { base } from '$app/paths';
+	import { getFmJsonUrl, getPlaneIconUrl, versionLabel } from '$lib/fm_data_url';
+	import { cacheFetch } from '$lib/cache';
+
+	const planesWithIcons = new Set<string>(image_names.map((name: string) => name.replace(/\.png$/, '')));
 	// import type {PlaneData} from './types';
 	// export let performance_type: string;
 
@@ -99,14 +102,8 @@
 		}
 
 		try {
-			const response = await fetch(getFmJsonUrl(selectedVersion, baseId));
-			if (!response.ok) {
-				const fallbackMeta = { hasBooster: false, defaultInclude: false };
-				boosterMetaByFmKey.set(cacheKey, fallbackMeta);
-				return fallbackMeta;
-			}
-
-			const fm = await response.json();
+			// Same cache key as graphs.ts, so the FM file is fetched once and reused for the graph.
+			const fm = await cacheFetch<any>(cacheKey, () => fetch(getFmJsonUrl(selectedVersion, baseId)));
 			const parsedMeta = extractBoosterMetaFromFm(fm);
 			boosterMetaByFmKey.set(cacheKey, parsedMeta);
 			return parsedMeta;
@@ -351,11 +348,10 @@
 		}
 		// var backgrimageUrl = "images/item_own_2.png";
 
-		if (image_names.includes(plane.id + '.png')) {
-			var planeimageUrl = 'images/plane_images/' + plane.id + '.png';
-		} else {
-			planeimageUrl = 'images/unknown_plane.png';
-		}
+		const planeimageUrl = planesWithIcons.has(plane.id)
+			? getPlaneIconUrl(plane.id)
+			: `${base}/images/unknown_plane.png`;
+		const altText = String(optionText).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 		// Create WT icon for each plane
 		var wt_comp_icon =
 			'<div class="WT_icon" style = "position: relative; grid-column: 1 / span 4; grid-row: 1 / span 2; background-color: rgba(47, 62, 73, 1); width: 100%; aspect-ratio: 3.1; border-left: 0.2rem solid ' +
@@ -363,9 +359,9 @@
 			';"/>' +
 			'<img style ="position: absolute; bottom: 0%; left: 3%; height: 90%; width: auto;" src="' +
 			planeimageUrl +
-			'" class = "plane_image_WT_icon" alt = ' +
-			optionText +
-			'/>' +
+			'" class="plane_image_WT_icon" loading="lazy" decoding="async" alt="' +
+			altText +
+			'"/>' +
 			'<span style ="position: absolute; text-align: right; top: 2%; right: 3%; width: 75%; height: 80%; white-space: break-spaces; color: rgb(205, 215, 225); font-weight: 450; font-size:0.91rem; font-family: inherit;" class="overlay_text_WT_icon" >' +
 			optionText +
 			'</span>' +
@@ -469,7 +465,7 @@
 			if (index === 0) {
 				return {
 					value: version,
-					label: `v${sortedFmVersions.length}-latest: ${version} - ${sortedAllVersions[0]}`
+					label: `v${sortedFmVersions.length}-latest: ${versionLabel(version)} - ${versionLabel(sortedAllVersions[0])}`
 				};
 			}
 
@@ -482,14 +478,14 @@
 				// Direct neighbors - show just version
 				return {
 					value: version,
-					label: `v${sortedFmVersions.length - index}: ${version}`
+					label: `v${sortedFmVersions.length - index}: ${versionLabel(version)}`
 				};
 			} else {
 				// Not neighbors - show range to version before newer version
 				const versionBeforeNewer = sortedAllVersions[newerVersionIndex + 1];
 				return {
 					value: version,
-					label: `v${sortedFmVersions.length - index}: ${version} - ${versionBeforeNewer}`
+					label: `v${sortedFmVersions.length - index}: ${versionLabel(version)} - ${versionLabel(versionBeforeNewer)}`
 				};
 			}
 		});
@@ -601,8 +597,8 @@
 				/>
 				{#if index === 0}
 					<AlpaTooltip>
-						All listed game versions except the lastest are the first releases of the new major
-						patches. <br />
+						Each listed game version is the newest build of its major patch. Versions marked
+						(dev) are from the dev server and are replaced once that patch goes live.<br />
 						Planes flight models almost always change only between major matches, not during them.<br
 						/>
 						So "v4: 2.35.0.10 - 2.39.0.8" means this version was realeased in patch 2.35.0.10, was present

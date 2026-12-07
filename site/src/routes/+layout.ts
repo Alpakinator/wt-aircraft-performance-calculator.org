@@ -1,3 +1,4 @@
-// This can be false if you're using a fallback (i.e. SPA mode)
+// Every page is prerendered to static HTML (adapter-static), and server-side
+// rendered at build time so the first paint doesn't wait for JavaScript.
 export const prerender = true;
-export const ssr = false;
+export const ssr = true;

@@ -44,7 +44,11 @@
 	let fuel_percents = $state([]);
 	let include_boosters = $state([]);
 	let plane_versions = $state([]);
-	let bg_col = getComputedStyle(document.body).getPropertyValue('--bg-col');
+	// --bg-col from app.html; read at runtime in the browser, static fallback during prerender.
+	let bg_col =
+		typeof document === 'undefined'
+			? 'rgb(13, 17, 22)'
+			: getComputedStyle(document.body).getPropertyValue('--bg-col');
 
 	// let colour_set = [
 	// 	'#E41A1C',
@@ -262,14 +266,12 @@
 			const now = Date.now();
 
 			if (lastRun && now < lastRun + limit) {
-				console.log('check1');
 				clearTimeout(timeout);
 				timeout = window.setTimeout(() => {
 					lastRun = now;
 					func.apply(this, args);
 				}, limit);
 			} else {
-				console.log('check2');
 				lastRun = now;
 				func.apply(this, args);
 			}
@@ -571,7 +573,7 @@
 <div class="ui" class:fullscreen={fullscreen_graph}>
 	<div class="button-panel">
 		<a id="home_button" href="/">
-			<img src="images/WTAPC_logo_1280.png" alt="WTAPC logo" />
+			<img src="/images/WTAPC_logo_384.webp" alt="WTAPC logo" />
 		</a>
 
 		<!-- <select class ='dimen_button' bind:value={graph_d}>
@@ -651,7 +653,7 @@
 				)}
 		>
 			<img
-				src="images/plot_icon.png"
+				src="/images/plot_icon.webp"
 				alt="Icon of an example power plot"
 				class:rotated={axis_layout}
 			/>

@@ -1,10 +1,10 @@
 <script lang="ts">
-	let imageUrl = 'images/work_in_progress.gif';
+	let imageUrl = '/images/work_in_progress.gif';
 	function changeImage() {
-		imageUrl = 'images/resting_cat.png';
+		imageUrl = '/images/resting_cat.webp';
 	}
 	function changeImageback() {
-		imageUrl = imageUrl = 'images/work_in_progress.gif';
+		imageUrl = imageUrl = '/images/work_in_progress.gif';
 	}
 </script>
 
