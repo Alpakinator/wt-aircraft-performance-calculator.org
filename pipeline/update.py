@@ -8,7 +8,8 @@ Version policy (matches how versions were curated by hand before):
     same major update replaces the older one (2.61.0.64 -> 2.61.0.65);
   * dev-server majors (even minor, e.g. 2.62) are kept only until the release
     that follows them exists; then they are dropped;
-  * older majors are never re-processed.
+  * older majors are never re-processed; a hotfix to the current release while
+    a dev entry exists replaces the release entry and then re-adds the dev one.
 
 For each processed build, a plane's FM file is written to data/fm/fm_<version>/
 only if it differs from that plane's newest stored FM, and
@@ -135,32 +136,48 @@ class Store:
         OLDEST_SAME_PATH.write_text(json.dumps(self.oldest_same, indent=1))
 
 
-def plan_targets(store: Store, upstream_tags: list[str]) -> list[str]:
-    """Builds to process, oldest first."""
-    newest_stored = store.newest()
-    stored_by_group = {group_of(v): v for v in store.versions}
+def wanted_builds(store: Store, upstream_tags: list[str]) -> tuple[dict, dict]:
+    """(wanted, stored): build per major update, from the newest stored release up."""
+    releases = [v for v in store.versions if not is_dev(v)] or store.versions
+    floor = group_of(max(releases, key=version_key))
     per_group = newest_build_per_group(upstream_tags)
     release_groups = [g for g in per_group if g[1] % 2 == 1]
-    targets = []
-    for group, tag in sorted(per_group.items()):
-        if group < group_of(newest_stored):
-            continue
-        if stored_by_group.get(group) == tag:
-            continue
-        if group in stored_by_group and version_key(tag) < version_key(stored_by_group[group]):
-            continue
+    wanted = {}
+    for group, tag in per_group.items():
+        if group < floor:
+            continue  # older major updates are never re-processed
         if is_dev(tag) and any(g > group for g in release_groups):
             continue  # dev build already superseded by its release
-        targets.append(tag)
-    return targets
+        wanted[group] = tag
+    stored = {group_of(v): v for v in store.versions if group_of(v) >= floor}
+    for group, version in stored.items():  # never replace with an older build
+        if group in wanted and version_key(wanted[group]) < version_key(version):
+            wanted[group] = version
+    return wanted, stored
+
+
+def plan_targets(store: Store, upstream_tags: list[str]) -> list[str]:
+    """Builds to process, oldest first.
+
+    Everything from the oldest out-of-date major update upward is reprocessed,
+    because each version's FM files are stored as changes against the one
+    before it. E.g. a 2.61 hotfix while 2.62 dev is stored means: replace 2.61,
+    then re-add 2.62 on top of it.
+    """
+    wanted, stored = wanted_builds(store, upstream_tags)
+    out_of_date = [g for g in set(wanted) | set(stored) if wanted.get(g) != stored.get(g)]
+    if not out_of_date:
+        return []
+    first = min(out_of_date)
+    return [wanted[g] for g in sorted(wanted) if g >= first]
 
 
 def make_room_for(store: Store, tag: str) -> None:
-    """Drop stored entries that `tag` supersedes."""
+    """Drop stored entries that `tag` replaces or supersedes."""
     for version in list(store.versions):
-        same_group = group_of(version) == group_of(tag)
+        same_or_newer = group_of(version) >= group_of(tag)
         stale_dev = not is_dev(tag) and is_dev(version) and version_key(version) < version_key(tag)
-        if same_group or stale_dev:
+        if same_or_newer or stale_dev:
             store.remove_version(version)
 
 
