@@ -1,4 +1,5 @@
 from pathlib import Path
+from paths import DATAMINES_DIR
 from plane_power_calculator import enginecounter, engine_shortcuter, old_type_fm_detector, exception_fixer, rpm_er, wep_rpm_ratioer, wep_mp_er, definition_alt_power_adjuster, deck_power_maker, same_engine_checker
 
 def version_key(path):
@@ -61,20 +62,13 @@ def has_files_recursive(path):
     return any(item.is_file() for item in Path(path).rglob('*'))   
 
 def find_latest_datamine():
-    datamine_path = Path("input_files/datamines")
-    latest_folders = []
-    
-    # Collect all '_latest' folders
-    for folder in datamine_path.iterdir():
-        if folder.is_dir() and folder.name.endswith('_latest'):
-            latest_folders.append(folder)
-    
-    if not latest_folders:
+    """Folder name of the newest downloaded datamine in input_files/datamines/."""
+    if not DATAMINES_DIR.is_dir():
         return None
-        
-    # Sort folders using version_key function and return highest version
-    latest_folder = sorted(latest_folders, key=version_key)[-1]
-    return str(latest_folder.name)
+    folders = [f for f in DATAMINES_DIR.iterdir() if f.is_dir() and f.name.startswith("aces_")]
+    if not folders:
+        return None
+    return sorted(folders, key=version_key)[-1].name
 
 def fileprepper(central_dict, fm_dict, plane_gun_ammo_mass_dict):
     """

@@ -1,50 +1,59 @@
-name: Deploy to GitHub Pages
+name: Deploy site
 
 on:
   push:
-      branches: 'main'
+    branches: [main]
+    paths: ['site/**', 'data/**', '.github/workflows/deploy.yml']
+  workflow_dispatch:
+  # Called by update-data.yml after it commits new data (pushes made with
+  # GITHUB_TOKEN don't trigger other workflows, so it has to call this directly).
+  workflow_call:
+    inputs:
+      ref:
+        description: Commit to build
+        type: string
+        required: false
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
-  build_site:
-      runs-on: ubuntu-latest    
-      steps:      
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Install Node.js        
-        uses: actions/setup-node@v4        
-        with:          
-          node-version: 20          
-          cache: npm
-
-      - name: Install dependencies        
-        run: npm install
-
-      - name: build        
-        env:          
-          BASE_PATH: '/${{ github.event.repository.name }}'        
-        run: |          
-          npm run build
-
-      - name: Upload Artifacts        
-        uses: actions/upload-pages-artifact@v3        
-        with:          
-        # this should match the `pages` option in your adapter-static options          
-          path: 'build/'
-      
-  deploy:
-    needs: build_site    
+  build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: site
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref || github.sha }}
 
-    permissions:      
-      pages: write      
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - run: npm ci --no-audit --no-fund
+
+      - run: npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site/build
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
       id-token: write
-
-    environment:      
-      name: github-pages      
+    environment:
+      name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
-    steps:      
-      - name: Deploy        
-        id: deployment        
+    steps:
+      - id: deployment
         uses: actions/deploy-pages@v4

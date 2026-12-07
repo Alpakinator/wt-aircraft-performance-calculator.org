@@ -5,7 +5,8 @@ import numpy as np
 from graph_maker import dict_dataframer, plotter
 from blkx_parsers import fm_parser, central_parser
 from plane_power_calculator import power_curve_culator
-from batch_runner import find_latest_datamine
+from file_prep import find_latest_datamine
+from paths import DATAMINES_DIR, NAMES_DIR
 
 """
 Script used for locally making engine power plots, based on flightmodel files from .
@@ -427,10 +428,10 @@ def main():
     (speed, speed_type, air_temp, octane, power_to_weight, engine_modes, alt_tick, min_altm, max_altm, alt_unit, speed_unit, air_temp_unit, axis_layout, plot_t, plot_all_planes, central_names, TEST_file_dir, game_versions) = inputter()
 
     
-    central_fm_read_dir = "output_files/plane_name_files/central-fm_plane_names.json"
+    central_fm_read_dir = NAMES_DIR / "central-fm_plane_names.json"
     with open(central_fm_read_dir, "r") as central_to_FM_json:
         central_fm_dict = json.load(central_to_FM_json)
-    central_ingame_read_dir = "output_files/plane_name_files/central-ingame_plane_names.json"
+    central_ingame_read_dir = NAMES_DIR / "central-ingame_plane_names.json"
     with open(central_ingame_read_dir, "r") as central_to_ingame_json:
         central_ingame_dict = json.load(central_to_ingame_json)
     if plot_all_planes == True:
@@ -440,8 +441,8 @@ def main():
     named_power_curves_merged = {}
     for game_version in game_versions:
         
-        fm_dir = f"input_files/datamines/{game_version}/gamedata/flightmodels/fm/"
-        central_dir = f"input_files/datamines/{game_version}/gamedata/flightmodels/"
+        fm_dir = f"{DATAMINES_DIR}/{game_version}/gamedata/flightmodels/fm/"
+        central_dir = f"{DATAMINES_DIR}/{game_version}/gamedata/flightmodels/"
         for central_name in planes_to_calculate:
             fm_name = central_fm_dict[central_name]
             central_dict = central_parser(central_dir, central_name, ".blkx")

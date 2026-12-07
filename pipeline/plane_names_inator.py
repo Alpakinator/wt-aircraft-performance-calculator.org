@@ -1,4 +1,4 @@
-import pandas as pd
+import csv
 import os
 import json
 from pathlib import Path
@@ -76,8 +76,9 @@ def ingame_central_names_lister(name_read_dir, name_write_dir, latest_fm_dir):
     path_to_make.mkdir(exist_ok=True, parents=True)
 
     dict_ingame_infiles = {}
-    unit_names = pd.read_csv(units_filepath ,sep=";")
-    dict_ingame_infiles = unit_names.set_index('<ID|readonly|noverify>')['<English>'].to_dict()
+    with open(units_filepath, newline="", encoding="utf-8") as units_file:
+        for row in csv.DictReader(units_file, delimiter=";"):
+            dict_ingame_infiles[row["<ID|readonly|noverify>"]] = row["<English>"] or ""
 
     with open (central_fmreadpath, "r") as central_fm_json:
         central_fm_dict = json.load(central_fm_json)
