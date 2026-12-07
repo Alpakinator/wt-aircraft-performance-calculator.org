@@ -522,8 +522,9 @@ function calculateWEPmult(
 	// console.log('wep_crit_alt', Main.WEP_crit_altitude, Main.WEP_crit_supercharger_strength);
 	// Handle non-exact altitudes with ConstRPM
 	if (!Compressor.ExactAltitudes && ConstRPM_is(Compressor, s)) {
+		// Pa-based like the deck/crit strengths above (the Python original used atm units).
 		const constRPM_supercharger_strength =
-			Main.Mil_mp / atm.pressure(Compressor[`AltitudeConstRPM${s}`]);
+			(Main.Mil_mp * atm.P0) / atm.pressure(Compressor[`AltitudeConstRPM${s}`]);
 
 		Main.WEP_constRPM_supercharger_strength =
 			constRPM_supercharger_strength *
