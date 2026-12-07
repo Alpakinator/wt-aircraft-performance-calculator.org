@@ -36,9 +36,9 @@
 		Is 4500m a good altitude to start doing this?
 		<br /><br />
 		<h3>Checking:</h3>
-		Enter the Calculator in another tab. Click on 'Click and type' search bar. Select Bf 109 G-2 and
+		Enter the Calculator in another tab. Choose the Power / Weight graph type, type into the Planes search box and select Bf 109 G-2 and
 		Spitfire F Mk IX. Give G-2 25% and Spitfire 40% fuel as that's their typical fuel 5-10min into the
-		game. Choose a speed of 550kph TAS. Then click on 'Make a Graph' button and you will see this:<br
+		game. Choose a speed of 550kph TAS. The graph updates as you change things, and you will see this:<br
 		/>
 
 		<img
@@ -69,9 +69,9 @@
 		Which P-51 is best relative to their Br?
 		<br /><br />
 		<h3>Checking:</h3>
-		Select All US tree P-51s. Give them all 30% fuel because it's the minimum you can choose in gaame
+		Select All US tree P-51s. Give them all 30% fuel because it's the minimum you can choose in game
 		and it's more than enough. You can leave speed at 300kph IAS - a typical dogfighting speed/ upper
-		range of climb speeds. After you make the graph you'll see that that they differ quite a bit. You
+		range of climb speeds. On the graph you'll see that they differ quite a bit. You
 		can click on names of planes in the graph legend to hide them and click again to show them.
 		<br /><br />
 		<h3>Conclusion:</h3>
@@ -81,7 +81,7 @@
 				cannons and it's pretty fast so it's an mediocre choice.
 			</li>
 			<li>
-				P-51C-10 - By far the best power/weight relative to its Br aut of all P-51s. Also it's most
+				P-51C-10 - By far the best power/weight relative to its Br out of all P-51s. Also it's most
 				lightweight, so it dogfights decently.
 			</li>
 			<li>
@@ -115,7 +115,7 @@
 		<br /><br />
 		<h3>Checking:</h3>
 		Select Bf 109 G-6 and VL Pyörremyrsky. Give Pyörremyrsky 32% and G-6 42% fuel because then they have
-		similar flight time. You can leave speed at 290kph IAS and make a graph. On it you will notice that
+		similar flight time. You can leave speed at 290kph IAS. On the graph you will notice that
 		G-6 has significantly higher power/weight than Pyörremyrsky up to 5km. So you might say "Oh wow,
 		G-6 must climb so much better!". Unfortunately no, because Pyörremyrsky has a much more efficient
 		propeller. To clarify this, take a look at these 4 graphs:

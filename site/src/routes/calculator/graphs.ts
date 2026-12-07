@@ -659,6 +659,18 @@ function getVersionTag(basePlaneId: string, selectedVersion: string): string {
 // 		return count > 2 ? `${str}_${count - 1}?` : str;
 // 	});
 // }
+/**
+ * Tells the calculator page which planes could not be loaded (and whether
+ * Plotly itself failed), so it can show a notice instead of silently
+ * dropping planes. An empty report clears the notice.
+ */
+function reportLoadStatus(failedPlanes: string[], plotlyFailed = false): void {
+	if (typeof window === 'undefined') return;
+	window.dispatchEvent(
+		new CustomEvent('wtapc-load-status', { detail: { failedPlanes, plotlyFailed } })
+	);
+}
+
 export async function makeGraphFromForm(
 	performance_type,
 	graph_d,
@@ -689,6 +701,7 @@ export async function makeGraphFromForm(
 	// Start downloading Plotly right away so it arrives in parallel with the FM files.
 	const plotlyReady = graph_d === '3D' ? loadPlotly3D() : loadPlotly();
 	if (chosenplanes.length === 0) {
+		reportLoadStatus([]);
 		purgePlot('graphid');
 		return;
 	}
@@ -696,9 +709,11 @@ export async function makeGraphFromForm(
 	if (
 		power_modes.length === 0 ||
 		speed_type == null ||
-		fuel_percents.some(
-			(element) => element > 100 || fuel_percents.some((element) => element < 0)
+		!fuel_percents.every(
+			(fuel) => typeof fuel === 'number' && Number.isFinite(fuel) && fuel >= 0 && fuel <= 100
 		) ||
+		![speed, max_alt, air_temp].every((value) => typeof value === 'number' && Number.isFinite(value)) ||
+		max_alt <= 0 ||
 		plane_versions.length === 0 ||
 		performance_type == null ||
 		graph_d == null
@@ -769,7 +784,7 @@ export async function makeGraphFromForm(
 	if (air_temp_unit === '°C') {
 		air_tempK = air_temp + 273.15;
 	} else if (air_temp_unit === '°F') {
-		air_tempK = (air_temp - 32) / 1.8;
+		air_tempK = (air_temp - 32) / 1.8 + 273.15;
 	} else if (air_temp_unit === '🐎🌡️') {
 		air_tempK = air_temp * 38 + 273.15;
 	}
@@ -786,6 +801,7 @@ export async function makeGraphFromForm(
 		index: number;
 		data: any;
 	}> = [];
+	const failedPlanes: string[] = [];
 	const results = await Promise.all(
 		chosenplanes.map(async (plane, index) => {
 			const basePlaneId = plane.split(':')[0];
@@ -807,10 +823,12 @@ export async function makeGraphFromForm(
 					`Skipping ${plane} (version ${selectedVersion}) due to FM fetch/parse error:`,
 					error
 				);
+				failedPlanes.push(chosenplanes_ingame[index] ?? basePlaneId);
 				return null;
 			}
 		})
 	);
+	reportLoadStatus(failedPlanes);
 
 	selectedPlaneData = results.filter(
 		(item): item is { selectionId: string; basePlaneId: string; index: number; data: any } =>
@@ -821,8 +839,6 @@ export async function makeGraphFromForm(
 		purgePlot('graphid');
 		return;
 	}
-
-	console.log('Fetched plane data:', selectedPlaneData);
 
 	// Define dimensions for matrices
 	const maxGraphSpeedKph = isThrustMetric ? 2000 : 1000;
@@ -951,10 +967,10 @@ export async function makeGraphFromForm(
 					const transformedMatrix = matrixObj.matrix.map((speedRow) =>
 						speedRow.map((value) => {
 							if (isPowerMetric) {
-								return ((value * perCurveMultiplier) / (totalMass * weight_factor)) / power_factor;
+								return ((value * perCurveMultiplier) / (totalMass / weight_factor)) / power_factor;
 							}
 
-							return ((value * perCurveMultiplier) / (totalMass * weight_factor)) / thrust_factor;
+							return ((value * perCurveMultiplier) / (totalMass / weight_factor)) / thrust_factor;
 						})
 					);
 
@@ -1024,10 +1040,10 @@ export async function makeGraphFromForm(
 					const transformedMatrix = summed.matrix.map((speedRow) =>
 						speedRow.map((value) => {
 							if (isPowerMetric) {
-								return (value / (totalMass * weight_factor)) / power_factor;
+								return (value / (totalMass / weight_factor)) / power_factor;
 							}
 
-							return (value / (totalMass * weight_factor)) / thrust_factor;
+							return (value / (totalMass / weight_factor)) / thrust_factor;
 						})
 					);
 
@@ -1104,7 +1120,13 @@ export async function makeGraphFromForm(
 		vsLabel = vsResult.label;
 	}
 
-	Plotly = await plotlyReady;
+	try {
+		Plotly = await plotlyReady;
+	} catch (error) {
+		console.error('Could not load the graph library:', error);
+		reportLoadStatus(failedPlanes, true);
+		return;
+	}
 
 	if (graph_d === '3D') {
 		plotly_generator_3d(
@@ -1243,7 +1265,10 @@ function buildVsPowerMatrices(
 	const secondPlaneName = secondVersionTag
 		? `${secondPlaneBaseName} ${secondVersionTag}`
 		: secondPlaneBaseName;
-	const label = `${firstPlaneName} - ${secondPlaneName}`;
+	// Show the throttle modes when they could differ between the two planes.
+	const showModes = normalizedTargetModes.length > 1;
+	const withMode = (name: string, mode: string) => (showModes && mode ? `${name} (${mode})` : name);
+	const label = `${withMode(firstPlaneName, firstPlaneTrace.mode)} − ${withMode(secondPlaneName, secondPlaneTrace.mode)}`;
 
 	return {
 		matrices: [
@@ -1385,6 +1410,11 @@ function getGraphContainerWidthPx(): number {
 	}
 
 	return 0;
+}
+
+function getGraphContainerHeightPx(): number {
+	if (typeof document === 'undefined') return 0;
+	return document.getElementById('graphid')?.clientHeight ?? 0;
 }
 
 function getLegendMaxWidthPx(isMobileViewport: boolean): number {
@@ -1596,9 +1626,9 @@ function plotly_generator_3d(
 				y: responseMatrix,
 				z: altitudeMatrix,
 				hovertemplate:
-					`${fullTraceName}<br>${speed_type} Speed: %{x} ${speed_unit}` +
-					`<br>${getMetricAxisLabel(performance_type, power_unit, thrust_unit, weight_unit)}: %{y}` +
-					`<br>Altitude: %{z} ${alt_unit}` +
+					`${fullTraceName}<br>${speed_type} Speed: %{x:,.4~g} ${speed_unit}` +
+					`<br>${getMetricAxisLabel(performance_type, power_unit, thrust_unit, weight_unit)}: %{y:,.4~g}` +
+					`<br>Altitude: %{z:,.0f} ${alt_unit}` +
 					'<extra></extra>'
 			});
 		} else {
@@ -1608,8 +1638,8 @@ function plotly_generator_3d(
 				y,
 				z: responseMatrix,
 				hovertemplate:
-					`${fullTraceName}<br>${speed_type} Speed: %{x} ${speed_unit}` +
-					`<br>Altitude: %{y} ${alt_unit}<br>${getMetricAxisLabel(performance_type, power_unit, thrust_unit, weight_unit)}: %{z}` +
+					`${fullTraceName}<br>${speed_type} Speed: %{x:,.4~g} ${speed_unit}` +
+					`<br>Altitude: %{y:,.0f} ${alt_unit}<br>${getMetricAxisLabel(performance_type, power_unit, thrust_unit, weight_unit)}: %{z:,.4~g}` +
 					'<extra></extra>'
 			});
 		}
@@ -1660,22 +1690,30 @@ function plotly_generator_3d(
 	const responseTickInterval = calculateTickInterval(effectiveAxisMin, effectiveAxisMax);
 	const altitudeTickInterval = calculateTickInterval(0, altitudeMaxInUnit);
 
+	const air_temp_info = `Temperature at sea level: ${air_temp} ${air_temp_unit}`;
+	const header = computePlotHeader({
+		titleText: title,
+		titleSize: plotTypography.title,
+		subtitleText: air_temp_info,
+		subtitleSize: plotTypography.annotation,
+		legendLabels: traces.map((trace) => String(trace.name ?? '')),
+		legendSize: plotTypography.legend,
+		fontFamily: font_fam,
+		marginLeft: plotTypography.margin3d.l,
+		marginRight: plotTypography.margin3d.r,
+		minMarginTop: plotTypography.margin3d.t,
+		legendBesideTitle: !isMobileViewport,
+		topPad: isMobileViewport ? 30 : HEADER_TOP_PAD
+	});
+
 	const layout = {
 		uirevision: 'true',
 		paper_bgcolor: bg_col,
 		plot_bgcolor: bg_col,
 		autosize: true,
-		title: {
-			text: title,
-			font: { size: plotTypography.title },
-			x: 0,
-			xref: 'paper',
-			xanchor: 'left',
-			y: isMobileViewport ? 0.9 : 0.99,
-			yanchor: 'top'
-		},
+		title: header.title,
 		showlegend: true,
-		legend: getLegendLayout(traces.length, font_fam, plotTypography.legend),
+		legend: header.legend,
 		hoverlabel: {
 			font: { color: '#fdfdfde6', size: plotTypography.hover, family: font_fam },
 			bordercolor: '#142E40',
@@ -1684,6 +1722,7 @@ function plotly_generator_3d(
 		font: { family: font_fam, color: '#fdfdfde6' },
 		margin: {
 			...plotTypography.margin3d,
+			t: header.marginTop,
 			autoexpand: false
 		},
 		modebar: {
@@ -1743,7 +1782,7 @@ function plotly_generator_3d(
 		},
 		annotations: [
 			{
-				text: `Temperature at sea level: ${air_temp} ${air_temp_unit}`,
+				text: air_temp_info,
 				showarrow: false,
 				font: { size: plotTypography.annotation },
 				x: 0,
@@ -1751,7 +1790,8 @@ function plotly_generator_3d(
 				xref: 'paper',
 				yref: 'paper',
 				xanchor: 'left',
-				yanchor: 'bottom'
+				yanchor: 'bottom',
+				yshift: header.subtitleShift
 			},
 			{
 				text: "Do not use in War Thunder bug reports, because it's not <br>a valid source. Otherwise Gaijin can ban datamining.",
@@ -1826,41 +1866,140 @@ function getPlotTypography(isMobile: boolean) {
 	};
 }
 
-function getLegendLayout(
-	traceCount: number,
-	fontFamily: string,
-	fontSize: number
-): {
-	orientation: 'v' | 'h';
-	yanchor: 'top';
-	y: number;
-	yref: 'container';
-	xanchor: 'right';
-	x: number;
-	xref: 'container';
-	traceorder: 'normal';
-	valign: 'top';
-	entrywidthmode?: 'pixels';
-	entrywidth?: number;
-	font: { size: number; family: string };
-	title: null;
-} {
-	const useTwoColumns = traceCount > 4;
+// Plotly legend metrics (plotly.js/src/components/legend/draw.js)
+const LEGEND_ITEM_GAP = 5;
+const LEGEND_TEXT_GAP = 30 + LEGEND_ITEM_GAP * 2; // itemwidth + 2 * itemGap
+const LEGEND_END_PAD = 2 * LEGEND_ITEM_GAP;
+const HEADER_TOP_PAD = 6;
+const HEADER_GAP = 4;
 
-	return {
-		orientation: useTwoColumns ? 'h' : 'v',
-		yanchor: 'top',
+interface PlotHeader {
+	title: Record<string, unknown>;
+	legend: Record<string, unknown>;
+	marginTop: number;
+	/** Pixels to lift the sea-level temperature line above the plot area. */
+	subtitleShift: number;
+}
+
+/**
+ * Lays out the header above the plot: title, sea-level temperature line and
+ * legend, in pixels, so they never overlap. The legend goes to the right of
+ * the title when it fits there, otherwise in rows between the subtitle and
+ * the plot, and the top margin grows to make room.
+ */
+function computePlotHeader(opts: {
+	titleText: string;
+	titleSize: number;
+	subtitleText: string;
+	subtitleSize: number;
+	legendLabels: string[];
+	legendSize: number;
+	fontFamily: string;
+	marginLeft: number;
+	marginRight: number;
+	minMarginTop: number;
+	legendBesideTitle: boolean;
+	/** Space above the title, e.g. for the horizontal mobile toolbar. */
+	topPad?: number;
+}): PlotHeader {
+	const topPad = opts.topPad ?? HEADER_TOP_PAD;
+	const containerWidth = getGraphContainerWidthPx() || 1200;
+	const plotWidth = Math.max(100, containerWidth - opts.marginLeft - opts.marginRight);
+	const titleHeight = opts.titleSize * 1.3;
+	const subtitleHeight = opts.subtitleSize * 1.3;
+	const leftBlockHeight = topPad + titleHeight + HEADER_GAP + subtitleHeight;
+	const leftBlockWidth = Math.max(
+		measureTextWidthPx(opts.titleText, opts.titleSize, opts.fontFamily),
+		measureTextWidthPx(opts.subtitleText, opts.subtitleSize, opts.fontFamily)
+	);
+
+	const itemHeight = Math.max(opts.legendSize * 1.3, 16) + 3;
+	const itemWidths = opts.legendLabels.map(
+		(label) =>
+			LEGEND_TEXT_GAP + measureTextWidthPx(label.replace(/<[^>]*>/g, ''), opts.legendSize, opts.fontFamily)
+	);
+	const n = itemWidths.length;
+	const maxItemWidth = n ? Math.max(...itemWidths) : 0;
+	const oneRowWidth = itemWidths.reduce((sum, w) => sum + w, 0) + Math.max(0, n - 1) * LEGEND_ITEM_GAP;
+	const font = { size: opts.legendSize, family: opts.fontFamily };
+	const title = {
+		text: opts.titleText,
+		font: { size: opts.titleSize },
+		x: 0,
+		xref: 'paper',
+		xanchor: 'left',
 		y: 1,
 		yref: 'container',
-		xanchor: 'right',
-		x: 1,
-		xref: 'container',
-		traceorder: 'normal',
-		valign: 'top',
-		entrywidthmode: useTwoColumns ? 'pixels' : undefined,
-		entrywidth: useTwoColumns ? 0 : undefined,
-		font: { size: fontSize, family: fontFamily },
-		title: null
+		yanchor: 'top',
+		pad: { t: topPad }
+	};
+
+	// Beside the title: one row if it fits, else a column for a few planes.
+	const besideWidth = containerWidth - opts.marginLeft - leftBlockWidth - 24;
+	if (opts.legendBesideTitle && n > 0) {
+		const fitsOneRow = oneRowWidth + LEGEND_END_PAD <= besideWidth;
+		const fitsColumn = n <= 4 && maxItemWidth + LEGEND_END_PAD <= besideWidth;
+		if (fitsOneRow || fitsColumn) {
+			const legendHeight = (fitsOneRow ? 1 : n) * itemHeight + LEGEND_END_PAD;
+			const marginTop = Math.max(
+				opts.minMarginTop,
+				Math.ceil(Math.max(leftBlockHeight, legendHeight) + HEADER_GAP * 2)
+			);
+			return {
+				title,
+				legend: {
+					orientation: fitsOneRow ? 'h' : 'v',
+					xref: 'container',
+					x: 1,
+					xanchor: 'right',
+					yref: 'container',
+					y: 1,
+					yanchor: 'top',
+					traceorder: 'normal',
+					valign: 'middle',
+					font,
+					title: null
+				},
+				marginTop,
+				// keep the temperature line right under the title, not at the plot edge
+				subtitleShift: Math.max(0, marginTop - leftBlockHeight)
+			};
+		}
+	}
+
+	// Rows between the subtitle and the plot, as wide as the plot area.
+	// Same wrapping rule as Plotly: every item gets the widest item's slot.
+	let rows = 0;
+	if (n > 0) {
+		if (oneRowWidth < plotWidth) {
+			rows = 1;
+		} else {
+			const slot = maxItemWidth + LEGEND_ITEM_GAP;
+			const perRow = Math.max(1, Math.floor((plotWidth + LEGEND_ITEM_GAP - 0.5) / slot));
+			rows = Math.ceil(n / perRow);
+		}
+	}
+	const legendHeight = rows ? rows * itemHeight + LEGEND_END_PAD : 0;
+	return {
+		title,
+		legend: {
+			orientation: 'h',
+			xref: 'paper',
+			x: 0,
+			xanchor: 'left',
+			yref: 'paper',
+			y: 1,
+			yanchor: 'bottom',
+			traceorder: 'normal',
+			valign: 'middle',
+			font,
+			title: null
+		},
+		marginTop: Math.max(
+			opts.minMarginTop,
+			Math.ceil(leftBlockHeight + HEADER_GAP + legendHeight + HEADER_GAP)
+		),
+		subtitleShift: legendHeight
 	};
 }
 
@@ -1935,7 +2074,8 @@ export function plotly_2D_generator(
 
 			// Use planeName in key if provided, otherwise use engine index
 			const displayName = planeName || chosenplanes_ingame[engine] || `Engine ${engine}`;
-			const traceKey = `${displayName}_${mode}`;
+			// Selection index keeps two planes with the same name apart.
+			const traceKey = `${selectionIndex ?? engine}_${displayName}_${mode}`;
 
 			if (!lookup[speedIdx][traceKey]) {
 				// Pre-allocate arrays to the exact size needed
@@ -2213,22 +2353,36 @@ export function plotly_2D_generator(
 	// Air temperature info message
 	const air_temp_info = `Temperature at sea level: ${air_temp} ${air_temp_unit}`;
 
+	const header = computePlotHeader({
+		titleText: title,
+		titleSize: plotTypography.title,
+		subtitleText: air_temp_info,
+		subtitleSize: plotTypography.annotation,
+		legendLabels: traces.map((trace) => String(trace.name ?? '')),
+		legendSize: plotTypography.legend,
+		fontFamily: font_fam,
+		marginLeft: plotTypography.margin.l,
+		marginRight: plotTypography.margin.r,
+		minMarginTop: plotTypography.margin.t,
+		legendBesideTitle: !isMobileViewport,
+		topPad: isMobileViewport ? 30 : HEADER_TOP_PAD
+	});
+
+	// Keep the watermark logo and disclaimer above the (inside) x tick labels.
+	const tickRowPx = Math.ceil(plotTypography.tick * 1.6);
+	const plotHeightPx = Math.max(
+		100,
+		getGraphContainerHeightPx() - header.marginTop - plotTypography.margin.b
+	);
+
 	// Create the layout (most settings remain unchanged)
 	const layout = {
 		uirevision: 'true',
 		paper_bgcolor: bg_col,
 		plot_bgcolor: bg_col,
 		autosize: true,
-		title: {
-			text: title,
-			font: { size: plotTypography.title },
-			x: 0,
-			xref: 'paper',
-			xanchor: 'left',
-			y: isMobileViewport ? 0.9 : 0.99,
-			yanchor: 'top'
-		},
-		legend: getLegendLayout(traces.length, font_fam, plotTypography.legend),
+		title: header.title,
+		legend: header.legend,
 		showlegend: true,
 		hoverlabel: {
 			font: { color: '#fdfdfde6', size: plotTypography.hover, family: font_fam },
@@ -2239,6 +2393,7 @@ export function plotly_2D_generator(
 		font: { family: font_fam, color: '#fdfdfde6' },
 		margin: {
 			...plotTypography.margin,
+			t: header.marginTop,
 			autoexpand: false
 		},
 		modebar: {
@@ -2283,7 +2438,8 @@ export function plotly_2D_generator(
 				xref: 'paper',
 				yref: 'paper',
 				xanchor: 'left',
-				yanchor: 'bottom'
+				yanchor: 'bottom',
+				yshift: header.subtitleShift
 			},
 			{
 				text: "Do not use in War Thunder bug reports, because it's not <br>a valid source. Otherwise Gaijin can ban datamining.",
@@ -2296,6 +2452,7 @@ export function plotly_2D_generator(
 				yref: 'paper',
 				xanchor: no_bugwarning_x_anchor,
 				yanchor: no_bugwarning_y_anchor,
+				yshift: tickRowPx,
 				textangle: no_bugwarning_angle
 			}
 		],
@@ -2308,6 +2465,7 @@ export function plotly_2D_generator(
 			minallowed: axis_layout ? responseMinAllowed : 0,
 			font: { size: plotTypography.axis, family: font_fam, color: '#fdfdfde6' },
 			title: { text: '' },
+			hoverformat: axis_layout ? ',.4~g' : ',.0f',
 			range: [lowest_x, highest_x],
 			dtick: x_axis_tick,
 			ticklabelposition: 'inside',
@@ -2322,6 +2480,7 @@ export function plotly_2D_generator(
 			zerolinewidth: 3,
 			font: { size: plotTypography.axis, family: font_fam, color: '#fdfdfde6' },
 			title: { text: '' },
+			hoverformat: axis_layout ? ',.0f' : ',.4~g',
 			range: [lowest_y, highest_y],
 			maxallowed: axis_layout ? highest_y * 2 : responseMaxAllowed,
 			minallowed: axis_layout ? 0 : responseMinAllowed,
@@ -2334,7 +2493,7 @@ export function plotly_2D_generator(
 		images: [
 			{
 				x: 0,
-				y: 0.0015,
+				y: Math.min(0.2, tickRowPx / plotHeightPx),
 				sizex: 0.11,
 				sizey: 0.11,
 				source: '/images/WTAPC_logo_nograph_text_512.png',

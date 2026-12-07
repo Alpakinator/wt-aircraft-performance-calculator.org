@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Plane_autocomplete from '$lib/plane_autocomplete.svelte';
 	import { makeGraphFromForm } from './graphs.js';
+	import { updated } from '$app/state';
 
 	import { flyAndScale } from '$lib/transitions';
 	import CuidaCaretDownOutline from '~icons/cuida/caret-down-outline';
@@ -91,7 +92,8 @@
 		'rgba(166, 118, 29, 1)',
 		'rgba(55, 145, 0, 1)',
 		'rgba(254, 90, 206, 1)',
-		'rgba(255, 0, 100, 1)'
+		'rgba(255, 0, 100, 1)',
+		'rgba(240, 240, 240, 1)'
 	];
 
 	let isGraphVisible = $state(true);
@@ -151,6 +153,7 @@
 	}
 
 	$effect(() => {
+		if (!isNumber(speed)) return; // empty while typing; restored on change
 		const clampedSpeed = validateSpeed(speed, speed_unit);
 		if (clampedSpeed !== speed) {
 			speed = clampedSpeed;
@@ -178,25 +181,52 @@
 		}
 	});
 
+	const altitudeLimits = {
+		m: { min: 1, max: 20000 },
+		ft: { min: 1, max: 65616 },
+		mile: { min: 0.1, max: 12.4 },
+		yard: { min: 1, max: 21872.3 },
+		'🐎⬆️': { min: 1, max: 11111.1 }
+	};
+	const temperatureLimits = {
+		'°C': { min: -100, max: 100 },
+		'°F': { min: -148, max: 212 },
+		'°K': { min: 173.15, max: 373.15 },
+		'🐎🌡️': { min: -2.63, max: 2.63 }
+	};
+
 	function validateAltitude(alt, unit) {
-		const limits = {
-			m: { min: 1, max: 20000 },
-			ft: { min: 1, max: 65616 },
-			mile: { min: 0.1, max: 12.4 },
-			yard: { min: 1, max: 21872.3 },
-			'🐎⬆️': { min: 1, max: 11111.1 }
-		};
-		return Math.min(Math.max(alt, limits[unit].min), limits[unit].max);
+		return Math.min(Math.max(alt, altitudeLimits[unit].min), altitudeLimits[unit].max);
 	}
 
 	function validateTemperature(temp, unit) {
-		const limits = {
-			'°C': { min: -100, max: 100 },
-			'°F': { min: -148, max: 212 },
-			'°K': { min: 173.15, max: 373.1 },
-			'🐎🌡️': { min: -3, max: 3 }
-		};
-		return Math.min(Math.max(temp, limits[unit].min), limits[unit].max);
+		return Math.min(Math.max(temp, temperatureLimits[unit].min), temperatureLimits[unit].max);
+	}
+
+	const isNumber = (value: unknown): value is number =>
+		typeof value === 'number' && Number.isFinite(value);
+
+	/** False while a field holds an empty or out-of-range value (e.g. mid-typing). */
+	function inputsAreValid(): boolean {
+		const alt = altitudeLimits[alt_unit];
+		const temp = temperatureLimits[air_temp_unit];
+		return (
+			isNumber(speed) &&
+			speed >= 0 &&
+			speed <= getSpeedLimitMax(speed_unit) &&
+			isNumber(max_alt) &&
+			max_alt >= alt.min &&
+			max_alt <= alt.max &&
+			isNumber(air_temp) &&
+			air_temp >= temp.min &&
+			air_temp <= temp.max &&
+			fuel_percents.every((fuel) => isNumber(fuel) && fuel >= 0 && fuel <= 100)
+		);
+	}
+
+	function defaultSpeedIn(unit: string): number {
+		const kph = performance_type === 'thrust' || performance_type === 'thrust/weight' ? 700 : 300;
+		return Number((kph / (speedUnitToKph[unit] ?? 1)).toFixed(1));
 	}
 
 	function changeSpeedUnit(event) {
@@ -211,21 +241,27 @@
 		};
 		if (!(speed_unit in conversions) || !(newUnit in conversions)) return;
 
-		const convertedSpeed = Number(((speed * conversions[speed_unit]) / conversions[newUnit]).toFixed(1));
+		const convertedSpeed = Number(
+			((speed * conversions[speed_unit]) / conversions[newUnit]).toFixed(newUnit === '🐎💨' ? 2 : 1)
+		);
 		speed = validateSpeed(convertedSpeed, newUnit);
 		speed_unit = newUnit;
 	}
 
+	const altitudeUnitToMeters = {
+		m: 1,
+		ft: 0.3048,
+		mile: 1609.34,
+		yard: 0.9144,
+		'🐎⬆️': 1.8
+	};
+
 	function changeAltitudeUnit(event) {
 		const newUnit = typeof event === 'string' ? event : event.target.value;
-		const conversions = {
-			m: 1,
-			ft: 0.3048,
-			mile: 1609.34,
-			yard: 0.9144,
-			'🐎⬆️': 1.8
-		};
-		max_alt = Number(((max_alt * conversions[alt_unit]) / conversions[newUnit]).toFixed(1));
+		const conversions = altitudeUnitToMeters;
+		if (alt_unit === newUnit) return;
+		const converted = (max_alt * conversions[alt_unit]) / conversions[newUnit];
+		max_alt = validateAltitude(Number(converted.toFixed(newUnit === 'mile' ? 3 : 1)), newUnit);
 		alt_unit = newUnit;
 	}
 
@@ -245,13 +281,13 @@
 
 		// Then convert to target unit
 		if (newUnit === '°F') {
-			air_temp = Number((celsius * 1.8 + 32).toFixed(1));
+			air_temp = Number((celsius * 1.8 + 32).toFixed(2));
 		} else if (newUnit === '°K') {
-			air_temp = Number((celsius + 273.15).toFixed(1));
+			air_temp = Number((celsius + 273.15).toFixed(2));
 		} else if (newUnit === '🐎🌡️') {
-			air_temp = Number((celsius / 38).toFixed(1));
+			air_temp = Number((celsius / 38).toFixed(3));
 		} else {
-			air_temp = Number(celsius.toFixed(1));
+			air_temp = Number(celsius.toFixed(2));
 		}
 
 		air_temp_unit = newUnit; // ✅ Now this always gets executed
@@ -340,52 +376,29 @@
 			bg_col
 		});
 	}
-	// Effect to watch changes
+	// Redraw when any input changes (auto refresh mode)
 	$effect(() => {
 		tracker = fuel_percents.slice();
+		void speed; // read unconditionally so speed always stays a dependency
 		const currentNonSpeedSignature = buildNonSpeedSignature();
 
 		if (!auto_calculation) {
-			lastNonSpeedSignature = currentNonSpeedSignature;
+			skipNextGraphRecalc = false;
+			return; // compared against the last drawn state when auto refresh is turned back on
+		}
+		if (!inputsAreValid()) {
+			return; // wait until the field being typed in holds a usable value
+		}
+
+		const onlySpeedChanged = currentNonSpeedSignature === lastNonSpeedSignature;
+		const slider = skipNextGraphRecalc;
+		skipNextGraphRecalc = false;
+		// The slider already shows the new speed frame; and the 3D graph doesn't use speed.
+		if (onlySpeedChanged && (slider || graph_d === '3D')) {
 			return;
 		}
-		if (skipNextGraphRecalc) {
-			const onlySpeedChanged = currentNonSpeedSignature === lastNonSpeedSignature;
-			skipNextGraphRecalc = false;
-			if (onlySpeedChanged) {
-				lastNonSpeedSignature = currentNonSpeedSignature;
-				return;
-			}
-		}
 
-		throttledGraphMaker({
-			performance_type,
-			graph_d,
-			power_unit,
-			thrust_unit,
-			weight_unit,
-			power_modes,
-			speed_type,
-			speed,
-			speed_unit,
-			max_alt,
-			alt_unit,
-			air_temp,
-			air_temp_unit,
-			autoscale,
-			lowest_resp_var,
-			highest_resp_var,
-			axis_layout,
-			chosenplanes,
-			chosenplanes_ingame,
-			fuel_percents,
-			include_boosters,
-			plane_versions,
-			vs_mode,
-			colour_set,
-			bg_col
-		});
-
+		throttledGraphMaker();
 		lastNonSpeedSignature = currentNonSpeedSignature;
 	});
 
@@ -417,7 +430,7 @@
 	function updateManualAxisMax(rawValue: number) {
 		if (!Number.isFinite(rawValue)) return;
 
-		highest_resp_var = Number(Math.max(0, rawValue).toFixed(3));
+		highest_resp_var = Number((vs_mode ? rawValue : Math.max(0, rawValue)).toFixed(3));
 		if (highest_resp_var <= lowest_resp_var) {
 			highest_resp_var = Number((lowest_resp_var + MANUAL_AXIS_MIN_GAP).toFixed(3));
 		}
@@ -447,7 +460,9 @@
 	});
 
 	function launchFullScreen(element) {
-		if (element.requestFullScreen) {
+		if (element.requestFullscreen) {
+			element.requestFullscreen();
+		} else if (element.requestFullScreen) {
 			element.requestFullScreen();
 		} else if (element.mozRequestFullScreen) {
 			element.mozRequestFullScreen();
@@ -530,6 +545,50 @@
 				onSliderSpeedChange as EventListener
 			);
 		};
+	});
+
+	// The calculator is a fixed full-screen layout; other pages must stay scrollable
+	// after client-side navigation, so the no-scroll rule is tied to this class.
+	$effect(() => {
+		document.documentElement.classList.add('calculator-page');
+		return () => document.documentElement.classList.remove('calculator-page');
+	});
+
+	// Planes (or the graph library) that failed to load, reported by graphs.ts.
+	// After a deploy, an open tab can ask for files that no longer exist; then offer a reload.
+	let loadNotice = $state<{ text: string; reload: boolean } | null>(null);
+	$effect(() => {
+		let latestReport = 0;
+		const onLoadStatus = async (event: Event) => {
+			const report = ++latestReport;
+			const detail = (event as CustomEvent<{ failedPlanes?: string[]; plotlyFailed?: boolean }>)
+				.detail;
+			const failedPlanes = detail?.failedPlanes ?? [];
+			const plotlyFailed = detail?.plotlyFailed ?? false;
+			if (failedPlanes.length === 0 && !plotlyFailed) {
+				loadNotice = null;
+				return;
+			}
+			let newVersionDeployed = false;
+			try {
+				newVersionDeployed = await updated.check();
+			} catch {
+				// offline: treat as a connection problem
+			}
+			if (report !== latestReport) return;
+			const what = plotlyFailed ? 'the graph' : failedPlanes.join(', ');
+			loadNotice = newVersionDeployed
+				? {
+						text: `wtapc.org was updated since this page was opened, so ${what} could not be loaded. Reload to get the new version.`,
+						reload: true
+					}
+				: {
+						text: `Could not load ${what}. Check your connection; it is retried on the next graph update.`,
+						reload: false
+					};
+		};
+		window.addEventListener('wtapc-load-status', onLoadStatus);
+		return () => window.removeEventListener('wtapc-load-status', onLoadStatus);
 	});
 
 	$effect(() => {
@@ -827,6 +886,7 @@
 				<label title={power_mode[1]}>
 					<Checkbox.Root
 						checked={power_modes.includes(power_mode[0])}
+						disabled={power_modes.length === 1 && power_modes.includes(power_mode[0])}
 						onCheckedChange={(checked) => togglePowerMode(power_mode[0], checked)}
 						class="b-checkbox-root"
 					>
@@ -863,7 +923,10 @@
 					onchange={(e) => {
 						const target = e.target as HTMLInputElement | null;
 						if (target) {
-							speed = validateSpeed(Number(target.value), speed_unit);
+							speed =
+								target.value === ''
+									? defaultSpeedIn(speed_unit)
+									: validateSpeed(Number(target.value), speed_unit);
 						}
 					}}
 				/>
@@ -912,7 +975,10 @@
 					onchange={(e) => {
 						const target = e.target as HTMLInputElement | null;
 						if (target) {
-							max_alt = validateAltitude(Number(target.value), alt_unit);
+							max_alt =
+								target.value === ''
+									? validateAltitude(Number((10000 / altitudeUnitToMeters[alt_unit]).toFixed(1)), alt_unit)
+									: validateAltitude(Number(target.value), alt_unit);
 						}
 					}}
 				/>
@@ -949,7 +1015,14 @@
 					onchange={(e) => {
 						const target = e.target as HTMLInputElement | null;
 						if (target) {
-							air_temp = validateTemperature(Number(target.value), air_temp_unit);
+							if (target.value === '') {
+								const unit = air_temp_unit;
+								air_temp_unit = '°C';
+								air_temp = 15;
+								changeTemperatureUnit(unit);
+							} else {
+								air_temp = validateTemperature(Number(target.value), air_temp_unit);
+							}
 						}
 					}}
 				/>
@@ -987,7 +1060,22 @@
 	/>
 </div>
 
+{#if loadNotice}
+	<div class="load-notice" role="status">
+		<span>{loadNotice.text}</span>
+		{#if loadNotice.reload}
+			<button type="button" onclick={() => location.reload()}>Reload</button>
+		{/if}
+		<button type="button" aria-label="Dismiss" onclick={() => (loadNotice = null)}>×</button>
+	</div>
+{/if}
+
+<!-- Plotly swallows mousedown, so close the plane search dropdown ourselves. -->
 <div
+	onpointerdowncapture={() => {
+		const active = document.activeElement;
+		if (active instanceof HTMLElement && active.closest('#plane_autocomplete')) active.blur();
+	}}
 	class="graph"
 	id="graphid"
 	class:fullscreen={fullscreen_graph}
@@ -1051,8 +1139,8 @@
 		justify-content: center;
 	}
 
-	:global(html),
-	:global(body) {
+	:global(html.calculator-page),
+	:global(html.calculator-page body) {
 		overflow: hidden;
 	}
 
@@ -1445,8 +1533,8 @@
 			--landscape-ui-width: min(26rem, 50vw);
 		}
 
-		:global(html),
-		:global(body) {
+		:global(html.calculator-page),
+		:global(html.calculator-page body) {
 			overflow: hidden;
 		}
 
@@ -1492,5 +1580,29 @@
 	input[type='number'] {
 		appearance: textfield;
 		-moz-appearance: textfield; /* Firefox */
+	}
+	.load-notice {
+		position: fixed;
+		right: 1rem;
+		bottom: 1rem;
+		z-index: 1000;
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		max-width: min(32rem, calc(100vw - 2rem));
+		padding: 0.6rem 0.8rem;
+		background-color: rgb(47, 62, 73);
+		border-left: 0.25rem solid rgb(200, 70, 50);
+		font-size: 0.95rem;
+		box-shadow: 0 0.3rem 1rem rgba(0, 0, 0, 0.5);
+	}
+	.load-notice button {
+		width: auto;
+		flex-shrink: 0;
+		padding: 0.25rem 0.6rem;
+		background-color: rgb(0, 111, 161);
+	}
+	.load-notice button[aria-label='Dismiss'] {
+		background-color: transparent;
 	}
 </style>

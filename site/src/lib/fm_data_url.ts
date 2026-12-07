@@ -18,6 +18,8 @@ export function isDevVersion(version: string): boolean {
 	return Number.isInteger(minor) && minor % 2 === 0;
 }
 
-export function versionLabel(version: string): string {
-	return isDevVersion(version) ? `${version} (dev)` : version;
+/** "2.61.0.65" -> "2.61", "2.62.0.25" -> "2.62 dev". One entry exists per major patch. */
+export function shortVersionLabel(version: string): string {
+	const major = version.split('.').slice(0, 2).join('.');
+	return isDevVersion(version) ? `${major} dev` : major;
 }

@@ -44,7 +44,7 @@
 	{disabled}
 >
 	<Select.Trigger {id} class="b-select-field {className}" {style} aria-label={ariaLabel}>
-		{selectedLabel}
+		<span class="b-select-label">{selectedLabel}</span>
 		<CuidaCaretDownOutline class="caret-svg" />
 	</Select.Trigger>
 	<Select.Portal>

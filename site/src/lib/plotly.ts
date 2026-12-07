@@ -7,17 +7,25 @@ let corePromise: Promise<PlotlyLib> | null = null;
 let surfacePromise: Promise<PlotlyLib> | null = null;
 
 export function loadPlotly(): Promise<PlotlyLib> {
-	corePromise ??= import('plotly.js/lib/core').then((m) => m.default ?? m);
+	corePromise ??= import('plotly.js/lib/core')
+		.then((m) => m.default ?? m)
+		.catch((error) => {
+			corePromise = null; // let the next graph retry instead of failing forever
+			throw error;
+		});
 	return corePromise;
 }
 
 export function loadPlotly3D(): Promise<PlotlyLib> {
-	surfacePromise ??= Promise.all([loadPlotly(), import('plotly.js/lib/surface')]).then(
-		([Plotly, surface]) => {
+	surfacePromise ??= Promise.all([loadPlotly(), import('plotly.js/lib/surface')])
+		.then(([Plotly, surface]) => {
 			Plotly.register(surface.default ?? surface);
 			return Plotly;
-		}
-	);
+		})
+		.catch((error) => {
+			surfacePromise = null;
+			throw error;
+		});
 	return surfacePromise;
 }
 

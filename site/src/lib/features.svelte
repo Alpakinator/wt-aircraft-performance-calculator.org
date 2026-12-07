@@ -1,62 +1,42 @@
-<span>Features that are implemented😎, planned😑 and work in progress🤔: </span>
-<div id=features_table>
-    <div class=table_col>
-      <span>😎Piston Engine Power</span>
-      <span>😎Power/Weight</span>
-      <span>😎Interactive 2D graphs</span>
-      <span>😎Airplane select with icons</span>
-      <span>🤔Engines details</span>
-      <span>🤔Aircraft weight details</span>
-      <span>🤔Propeller efficiency</span>
-      <span>🤔Propeller Thrust and T/W</span>
-      <span></span>
-      <span></span>
-    </div>
-    <div class=table_col>
-      <span>😑Specific Excess Power (SEP)</span>
-      <span>😎Jet Thrust and T/W</span>
-      <span>😑Aircraft Drag</span>
-      <span>😑Aircraft Lift</span>
-      <span>😑Climb rates</span>
-      <span>😑Top speeds</span>
-      <span>😑Aircraft dynamics</span>
-      <span>😑Energy Maneuverability (EM)</span>
-
-    </div>
-    <div class=table_col>
-      <span>🤔3D graphs</span>
-      <span>😑4D Graphs</span>
-      <span>😑Ranked plane lists based on performance and Br</span>
-      <span>😑Comparing the same plane with different fuel loads</span>
-      <span>😑Choosing modifications and payloads</span>
-      <span>😑Different radiator settings</span>
-      <span>😑Uploading your own logs for comparing</span>
-      <span>🤔Better UI for mobile</span>
-    </div>
-</div>
+<span>Features:</span>
+<ul id="features_list">
+	<li>Piston and turboprop engine power</li>
+	<li>Power/Weight</li>
+	<li>Jet and rocket engine thrust</li>
+	<li>Thrust/Weight</li>
+	<li>Interactive 2D graphs</li>
+	<li>3D graphs of altitude and speed</li>
+	<li>VS mode: one plane minus another</li>
+	<li>Every game version since 1.89</li>
+	<li>Same plane with different fuel loads</li>
+	<li>WEP and military throttle</li>
+	<li>IAS or TAS speed, air temperature</li>
+	<li>Metric, imperial and horse units</li>
+	<li>Airplane select with icons</li>
+	<li>Mobile layout</li>
+</ul>
 
 <style>
-  span{
-    font-size: 1.1rem;
-  }
-   #features_table{
-    padding-top: 1rem;
-    display: grid;
-    grid-template-columns: auto auto auto;
-    column-gap: 4rem;
-    width: 100%;
-    align-items: left;
-    justify-content: center;
-    /*text-align: center;
-    margin-left: auto;
-    margin-right: auto; */
-
-  }
-  .table_col{
-    font-weight: 200;
-    display: flex;
-    flex-direction: column;
-    text-align: left;
-    row-gap: 0.5rem;
-    }
+	span,
+	li {
+		font-size: 1.1rem;
+	}
+	#features_list {
+		display: grid;
+		grid-auto-flow: column;
+		grid-template-rows: repeat(5, auto);
+		column-gap: 4rem;
+		row-gap: 0.5rem;
+		justify-content: center;
+		padding: 1rem 0 0;
+		margin: 0 auto 1.5rem;
+		list-style: none;
+		font-weight: 200;
+	}
+	@media (max-width: 900px) {
+		#features_list {
+			grid-template-rows: repeat(7, auto);
+			column-gap: 2rem;
+		}
+	}
 </style>

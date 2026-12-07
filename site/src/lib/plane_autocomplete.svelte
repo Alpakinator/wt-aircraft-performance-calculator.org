@@ -12,7 +12,7 @@
 	import AlpaSelect from '$lib/alpa-select.svelte';
 	import { DEFAULT_FUEL_PERCENT } from '$lib/calculator_defaults';
 	import { base } from '$app/paths';
-	import { getFmJsonUrl, getPlaneIconUrl, versionLabel } from '$lib/fm_data_url';
+	import { getFmJsonUrl, getPlaneIconUrl, shortVersionLabel } from '$lib/fm_data_url';
 	import { cacheFetch } from '$lib/cache';
 
 	const planesWithIcons = new Set<string>(image_names.map((name: string) => name.replace(/\.png$/, '')));
@@ -30,14 +30,77 @@
 		colour_set = []
 	} = $props();
 
-	// Create a derived store for filtered planes
+	const MAX_PLANES = 20;
+
+	// Developer test/tutorial entries from the datamine are not real planes.
+	const HIDDEN_PLANE = /(^|_)(test|tutorial)(_|$)|^dummy_plane$/;
+
+	type PlaneEntry = { id: string; name: string; nogap: string };
+
+	/** Hide test planes and tell planes with identical in-game names apart. */
+	function preparePlaneList(list: PlaneEntry[]): PlaneEntry[] {
+		const visible = list.filter((plane) => !HIDDEN_PLANE.test(plane.id));
+		const nameCounts = new Map<string, number>();
+		for (const plane of visible) nameCounts.set(plane.name, (nameCounts.get(plane.name) ?? 0) + 1);
+		return visible.map((plane) =>
+			(nameCounts.get(plane.name) ?? 0) > 1 ? { ...plane, name: `${plane.name} (${plane.id})` } : plane
+		);
+	}
+
+	const powerPlanes = preparePlaneList([...planenames.piston, ...planenames.turboprop]);
+	const thrustPlanes = preparePlaneList(planenames.jet);
+
 	let filtered_planes = $derived(
 		performance_type === 'power/weight' || performance_type === 'power'
-			? [...planenames.piston, ...planenames.turboprop]
+			? powerPlanes
 			: performance_type === 'thrust' || performance_type === 'thrust/weight'
-				? planenames.jet
+				? thrustPlanes
 				: []
 	);
+
+	/**
+	 * Apply a new selection from the search box. Svelecte moves duplicates
+	 * ("id:2", which aren't options) to the end and knows nothing about the
+	 * per-plane settings, so keep the existing order and carry each plane's
+	 * fuel, booster and version settings along with it.
+	 */
+	function applySelection(next: string[] | null | undefined) {
+		const nextIds = (next ?? []).slice(0, vs_mode ? 2 : MAX_PLANES);
+		const nextSet = new Set(nextIds);
+		const kept = chosenplanes.filter((id) => nextSet.has(id));
+		const added = nextIds.filter((id) => !chosenplanes.includes(id));
+		const ordered = [...kept, ...added];
+		if (ordered.length === chosenplanes.length && ordered.every((id, i) => id === chosenplanes[i])) {
+			return;
+		}
+		const oldIndex = new Map(chosenplanes.map((id, i) => [id, i]));
+		const carry = <T,>(values: T[]) =>
+			ordered.map((id) => {
+				const i = oldIndex.get(id);
+				return i === undefined ? undefined : values[i];
+			}) as T[];
+		fuel_percents = carry(fuel_percents);
+		include_boosters = carry(include_boosters);
+		plane_versions = carry(plane_versions);
+		for (const id of chosenplanes) {
+			if (!nextSet.has(id)) {
+				planeVersionBySelectionId.delete(id);
+				boosterMetaBySelectionId.delete(id);
+			}
+		}
+		chosenplanes = ordered;
+	}
+
+	function toggleVsMode() {
+		if (!vs_mode && chosenplanes.length > 2) {
+			// Trim first: the search box rejects (and clears) a value longer than its new max.
+			chosenplanes = chosenplanes.slice(0, 2);
+			fuel_percents = fuel_percents.slice(0, 2);
+			include_boosters = include_boosters.slice(0, 2);
+			plane_versions = plane_versions.slice(0, 2);
+		}
+		vs_mode = !vs_mode;
+	}
 
 	let planeVersionBySelectionId = new Map<string, string>();
 	let boosterMetaBySelectionId = $state(
@@ -200,6 +263,8 @@
 		chosenplanes_ingame = giveDisplayNamesFromPlaneCodes(chosenplanes);
 
 		const nextFuelPercents = chosenplanes.map((_, index) => {
+			// null = the field is being edited and is empty right now; leave it alone
+			if (fuel_percents[index] === null) return null;
 			const rawFuel = Number(fuel_percents[index]);
 			if (!Number.isFinite(rawFuel)) {
 				return DEFAULT_FUEL_PERCENT;
@@ -348,9 +413,8 @@
 		}
 		// var backgrimageUrl = "images/item_own_2.png";
 
-		const planeimageUrl = planesWithIcons.has(plane.id)
-			? getPlaneIconUrl(plane.id)
-			: `${base}/images/unknown_plane.png`;
+		const unknownPlaneUrl = `${base}/images/unknown_plane.png`;
+		const planeimageUrl = planesWithIcons.has(plane.id) ? getPlaneIconUrl(plane.id) : unknownPlaneUrl;
 		const altText = String(optionText).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 		// Create WT icon for each plane
 		var wt_comp_icon =
@@ -359,7 +423,9 @@
 			';"/>' +
 			'<img style ="position: absolute; bottom: 0%; left: 3%; height: 90%; width: auto;" src="' +
 			planeimageUrl +
-			'" class="plane_image_WT_icon" loading="lazy" decoding="async" alt="' +
+			'" class="plane_image_WT_icon" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=\'' +
+			unknownPlaneUrl +
+			'\'" alt="' +
 			altText +
 			'"/>' +
 			'<span style ="position: absolute; text-align: right; top: 2%; right: 3%; width: 75%; height: 80%; white-space: break-spaces; color: rgb(205, 215, 225); font-weight: 450; font-size:0.91rem; font-family: inherit;" class="overlay_text_WT_icon" >' +
@@ -395,7 +461,7 @@
 	}
 
 	function duplicatePlane(index) {
-		if (vs_mode && chosenplanes.length >= 2) {
+		if (chosenplanes.length >= (vs_mode ? 2 : MAX_PLANES)) {
 			return;
 		}
 
@@ -459,35 +525,19 @@
 		const sortedFmVersions = [...planeFmVersions].sort((a, b) =>
 			b.localeCompare(a, undefined, { numeric: true })
 		);
+		const span = (from: string, to: string) =>
+			from === to ? shortVersionLabel(from) : `${shortVersionLabel(from)} – ${shortVersionLabel(to)}`;
 
+		// Each FM version is valid from its own patch until the patch before the next change.
 		return sortedFmVersions.map((version, index) => {
-			// Latest version - always show range to newest available
-			if (index === 0) {
-				return {
-					value: version,
-					label: `v${sortedFmVersions.length}-latest: ${versionLabel(version)} - ${versionLabel(sortedAllVersions[0])}`
-				};
-			}
-
-			const newerVersion = sortedFmVersions[index - 1];
-			const newerVersionIndex = sortedAllVersions.indexOf(newerVersion);
-			const currentVersionIndex = sortedAllVersions.indexOf(version);
-
-			// Check if versions are neighbors in allversions
-			if (currentVersionIndex === newerVersionIndex + 1) {
-				// Direct neighbors - show just version
-				return {
-					value: version,
-					label: `v${sortedFmVersions.length - index}: ${versionLabel(version)}`
-				};
-			} else {
-				// Not neighbors - show range to version before newer version
-				const versionBeforeNewer = sortedAllVersions[newerVersionIndex + 1];
-				return {
-					value: version,
-					label: `v${sortedFmVersions.length - index}: ${versionLabel(version)} - ${versionLabel(versionBeforeNewer)}`
-				};
-			}
+			const until =
+				index === 0
+					? sortedAllVersions[0]
+					: sortedAllVersions[sortedAllVersions.indexOf(sortedFmVersions[index - 1]) + 1];
+			return {
+				value: version,
+				label: `v${sortedFmVersions.length - index}: ${span(version, until ?? version)}`
+			};
 		});
 	}
 </script>
@@ -504,9 +554,7 @@
 			type="button"
 			id="vs_button"
 			data-state={vs_mode ? 'checked' : 'unchecked'}
-			onclick={() => {
-				vs_mode = !vs_mode;
-			}}
+			onclick={toggleVsMode}
 			title="VS mode: compare first plane minus second plane"
 		>
 			VS
@@ -521,14 +569,14 @@
 				options={filtered_planes}
 				placeholder="Search by typing"
 				resetOnSelect={false}
-				max={vs_mode ? 2 : 20}
+				max={vs_mode ? 2 : MAX_PLANES}
 				keepSelectionInList={false}
 				strictMode={false}
 				deselectMode="native"
 				searchable
 				collapseSelection="always"
 				{searchProps}
-				bind:value={chosenplanes}
+				bind:value={() => chosenplanes, applySelection}
 			></Svelecte>
 		</div>
 	</label>
@@ -555,7 +603,10 @@
 						onchange={(e) => {
 							const target = e.target as HTMLInputElement | null;
 							if (target) {
-								fuel_percents[index] = Math.min(Math.max(Number(target.value), 0), 100);
+								fuel_percents[index] =
+									target.value === ''
+										? DEFAULT_FUEL_PERCENT
+										: Math.min(Math.max(Number(target.value), 0), 100);
 							}
 						}}
 					/>
@@ -597,12 +648,11 @@
 				/>
 				{#if index === 0}
 					<AlpaTooltip>
-						Each listed game version is the newest build of its major patch. Versions marked
-						(dev) are from the dev server and are replaced once that patch goes live.<br />
-						Planes flight models almost always change only between major matches, not during them.<br
-						/>
-						So "v4: 2.35.0.10 - 2.39.0.8" means this version was realeased in patch 2.35.0.10, was present
-						thoughout 2.37 and 2.39. It was changed in the release of 2.41.0.11.
+						Flight model versions of this plane, newest first. Each game version is the newest
+						build of that major patch; "dev" means the dev server.<br />
+						Flight models almost always change only between major patches, not during them.<br />
+						So "v4: 2.35 – 2.39" means this flight model came in patch 2.35, stayed the same
+						through 2.37 and 2.39, and was changed in 2.41.
 					</AlpaTooltip>
 				{/if}
 			</label>
@@ -690,7 +740,7 @@
 		border-bottom: 0.5rem solid rgb(13, 17, 22);
 		display: grid;
 		grid-template-columns: subgrid;
-		grid-template-rows: 1fr 1fr 0.7fr;
+		grid-template-rows: 1fr 1fr minmax(1.4rem, auto);
 		grid-gap: 0.08rem;
 		position: relative;
 		width: 100%;
@@ -742,6 +792,8 @@
 	}
 
 	:global(#version-select) {
+		white-space: nowrap;
+		min-width: 0;
 		font-size: 85%;
 		background-color: rgb(30, 38, 46);
 		grid-column: 3 / span 6;
@@ -866,7 +918,7 @@
 
 		.plane_bar {
 			grid-template-columns: repeat(8, 1fr);
-			grid-template-rows: 1fr 1fr 0.7fr;
+			grid-template-rows: 1fr 1fr minmax(1.4rem, auto);
 		}
 
 		#fuel-percent {

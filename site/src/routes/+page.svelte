@@ -9,10 +9,10 @@
 
 <svelte:head>
 	<meta property="og:url" content="https://wtapc.org/" />
-	<meta property="og:title" content="War Thunder Aircraft Performance Calcuator" />
+	<meta property="og:title" content="War Thunder Aircraft Performance Calculator" />
 	<meta
 		property="og:description"
-		content="Graphs of engine power and power/weight of all piston aircraft in War Thunder, at all altitudes."
+		content="Graphs of engine power, thrust, power/weight and thrust/weight of every War Thunder aircraft, at all altitudes and speeds."
 	/>
 	<meta property="og:type" content="website" />
 	<meta property="og:image" content="https://wtapc.org/images/WTAPC_logo_1280.png" />
@@ -20,10 +20,10 @@
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta property="twitter:domain" content="wtapc.org" />
 	<meta property="twitter:url" content="https://wtapc.org/" />
-	<meta name="twitter:title" content="War Thunder Aircraft Performance Calcuator" />
+	<meta name="twitter:title" content="War Thunder Aircraft Performance Calculator" />
 	<meta
 		name="twitter:description"
-		content="Graphs of engine power and power/weight of all piston aircraft in War Thunder, at all altitudes."
+		content="Graphs of engine power, thrust, power/weight and thrust/weight of every War Thunder aircraft, at all altitudes and speeds."
 	/>
 	<meta name="twitter:image" content="https://wtapc.org/images/WTAPC_logo_1280.png" />
 </svelte:head>
