@@ -1,0 +1,783 @@
+{
+ "EngineType0": {
+  "External": false,
+  "Booster": false,
+  "Main": {
+   "Type": "Jet",
+   "Cylinders": 12,
+   "AllowDamageAfterPropeller": true,
+   "Mass": 814.0,
+   "Thrust": 17000.0,
+   "ThrottleBoost": 1.0,
+   "AfterburnerBoost": 1.0,
+   "RPMMin": 2000.0,
+   "RPMMax": 7700.0,
+   "RPMAfterburner": 7700.0,
+   "RPMMaxAllowed": 8000.0,
+   "StandbyFriction": 0.055,
+   "FuelConsumptionOnIdle": 0.4,
+   "FuelConsumptionOnHalfThr": 0.8,
+   "FuelConsumptionOnFullThr": 1.3,
+   "FuelConsumptionOnWEP": 1.3,
+   "CarbueretorType": 0,
+   "CarbureutorCapacity": 1.51667,
+   "IsAutonomous": false,
+   "MinThrMult": 0.05,
+   "MaxThrMult": 1.1,
+   "IsWaterCooled": false,
+   "EngineInertiaMoment": 1.0,
+   "RPMAmplitude0": [
+    7950.0,
+    0.0
+   ],
+   "RPMAmplitude1": [
+    0.0,
+    70.0
+   ],
+   "ThrottleRPMAuto0": [
+    0.0,
+    2000.0
+   ],
+   "ThrottleRPMAuto1": [
+    1.0,
+    7950.0
+   ],
+   "ShaftRPMMin": 2000.0,
+   "ShaftRPMMax": 7950.0,
+   "ShaftRpmController": false,
+   "Power": 1200.0,
+   "AfterburnerBoostTorque": 1.0,
+   "ConsumptionOmegaMax": 1.3,
+   "TorqueZeroOmegaMult": 3.0,
+   "TurbineTimeConstant": 3.4,
+   "ThrustMax": {
+    "Altitude_0": 0.0,
+    "Altitude_1": 8.51212,
+    "Altitude_2": 3047.0,
+    "Altitude_3": 6095.0,
+    "Altitude_4": 9143.0,
+    "Altitude_5": 12200.0,
+    "Altitude_6": 22000.0,
+    "VelocityType": "TAS",
+    "Velocity_0": 0.0,
+    "Velocity_1": 200.0,
+    "Velocity_2": 400.0,
+    "Velocity_3": 600.0,
+    "Velocity_4": 800.0,
+    "Velocity_5": 1000.0,
+    "Velocity_6": 1200.0,
+    "ThrustMax0": 1620.0,
+    "ThrustMaxCoeff_0_0": 1.0,
+    "ThrAftMaxCoeff_0_0": 1.0,
+    "TorqueMaxCoeff_0_0": 1.0,
+    "TrqAftMaxCoeff_0_0": 1.0,
+    "ThrustMaxCoeff_0_1": 0.93,
+    "ThrAftMaxCoeff_0_1": 1.0,
+    "TorqueMaxCoeff_0_1": 0.93,
+    "TrqAftMaxCoeff_0_1": 1.0,
+    "ThrustMaxCoeff_0_2": 0.88,
+    "ThrAftMaxCoeff_0_2": 1.0,
+    "TorqueMaxCoeff_0_2": 0.88,
+    "TrqAftMaxCoeff_0_2": 1.0,
+    "ThrustMaxCoeff_0_3": 0.87,
+    "ThrAftMaxCoeff_0_3": 1.0,
+    "TorqueMaxCoeff_0_3": 0.87,
+    "TrqAftMaxCoeff_0_3": 1.0,
+    "ThrustMaxCoeff_0_4": 0.885,
+    "ThrAftMaxCoeff_0_4": 1.0,
+    "TorqueMaxCoeff_0_4": 0.885,
+    "TrqAftMaxCoeff_0_4": 1.0,
+    "ThrustMaxCoeff_0_5": 0.92,
+    "ThrAftMaxCoeff_0_5": 1.0,
+    "TorqueMaxCoeff_0_5": 0.92,
+    "TrqAftMaxCoeff_0_5": 1.0,
+    "ThrustMaxCoeff_0_6": 0.96,
+    "ThrAftMaxCoeff_0_6": 1.0,
+    "TorqueMaxCoeff_0_6": 0.96,
+    "TrqAftMaxCoeff_0_6": 1.0,
+    "ThrustMaxCoeff_1_0": 1.0,
+    "ThrAftMaxCoeff_1_0": 1.0,
+    "TorqueMaxCoeff_1_0": 1.0,
+    "TrqAftMaxCoeff_1_0": 1.0,
+    "ThrustMaxCoeff_1_1": 0.93,
+    "ThrAftMaxCoeff_1_1": 1.0,
+    "TorqueMaxCoeff_1_1": 0.93,
+    "TrqAftMaxCoeff_1_1": 1.0,
+    "ThrustMaxCoeff_1_2": 0.88,
+    "ThrAftMaxCoeff_1_2": 1.0,
+    "TorqueMaxCoeff_1_2": 0.88,
+    "TrqAftMaxCoeff_1_2": 1.0,
+    "ThrustMaxCoeff_1_3": 0.87,
+    "ThrAftMaxCoeff_1_3": 1.0,
+    "TorqueMaxCoeff_1_3": 0.87,
+    "TrqAftMaxCoeff_1_3": 1.0,
+    "ThrustMaxCoeff_1_4": 0.885,
+    "ThrAftMaxCoeff_1_4": 1.0,
+    "TorqueMaxCoeff_1_4": 0.885,
+    "TrqAftMaxCoeff_1_4": 1.0,
+    "ThrustMaxCoeff_1_5": 0.92,
+    "ThrAftMaxCoeff_1_5": 1.0,
+    "TorqueMaxCoeff_1_5": 0.92,
+    "TrqAftMaxCoeff_1_5": 1.0,
+    "ThrustMaxCoeff_1_6": 0.96,
+    "ThrAftMaxCoeff_1_6": 1.0,
+    "TorqueMaxCoeff_1_6": 0.96,
+    "TrqAftMaxCoeff_1_6": 1.0,
+    "ThrustMaxCoeff_2_0": 0.8,
+    "ThrAftMaxCoeff_2_0": 1.0,
+    "TorqueMaxCoeff_2_0": 0.8,
+    "TrqAftMaxCoeff_2_0": 1.0,
+    "ThrustMaxCoeff_2_1": 0.77,
+    "ThrAftMaxCoeff_2_1": 1.0,
+    "TorqueMaxCoeff_2_1": 0.77,
+    "TrqAftMaxCoeff_2_1": 1.0,
+    "ThrustMaxCoeff_2_2": 0.75,
+    "ThrAftMaxCoeff_2_2": 1.0,
+    "TorqueMaxCoeff_2_2": 0.75,
+    "TrqAftMaxCoeff_2_2": 1.0,
+    "ThrustMaxCoeff_2_3": 0.74,
+    "ThrAftMaxCoeff_2_3": 1.0,
+    "TorqueMaxCoeff_2_3": 0.74,
+    "TrqAftMaxCoeff_2_3": 1.0,
+    "ThrustMaxCoeff_2_4": 0.75,
+    "ThrAftMaxCoeff_2_4": 1.0,
+    "TorqueMaxCoeff_2_4": 0.75,
+    "TrqAftMaxCoeff_2_4": 1.0,
+    "ThrustMaxCoeff_2_5": 0.78,
+    "ThrAftMaxCoeff_2_5": 1.0,
+    "TorqueMaxCoeff_2_5": 0.78,
+    "TrqAftMaxCoeff_2_5": 1.0,
+    "ThrustMaxCoeff_2_6": 0.8,
+    "ThrAftMaxCoeff_2_6": 1.0,
+    "TorqueMaxCoeff_2_6": 0.8,
+    "TrqAftMaxCoeff_2_6": 1.0,
+    "ThrustMaxCoeff_3_0": 0.59,
+    "ThrAftMaxCoeff_3_0": 1.0,
+    "TorqueMaxCoeff_3_0": 0.59,
+    "TrqAftMaxCoeff_3_0": 1.0,
+    "ThrustMaxCoeff_3_1": 0.58,
+    "ThrAftMaxCoeff_3_1": 1.0,
+    "TorqueMaxCoeff_3_1": 0.58,
+    "TrqAftMaxCoeff_3_1": 1.0,
+    "ThrustMaxCoeff_3_2": 0.56,
+    "ThrAftMaxCoeff_3_2": 1.0,
+    "TorqueMaxCoeff_3_2": 0.56,
+    "TrqAftMaxCoeff_3_2": 1.0,
+    "ThrustMaxCoeff_3_3": 0.55,
+    "ThrAftMaxCoeff_3_3": 1.0,
+    "TorqueMaxCoeff_3_3": 0.55,
+    "TrqAftMaxCoeff_3_3": 1.0,
+    "ThrustMaxCoeff_3_4": 0.56,
+    "ThrAftMaxCoeff_3_4": 1.0,
+    "TorqueMaxCoeff_3_4": 0.56,
+    "TrqAftMaxCoeff_3_4": 1.0,
+    "ThrustMaxCoeff_3_5": 0.59,
+    "ThrAftMaxCoeff_3_5": 1.0,
+    "TorqueMaxCoeff_3_5": 0.59,
+    "TrqAftMaxCoeff_3_5": 1.0,
+    "ThrustMaxCoeff_3_6": 0.61,
+    "ThrAftMaxCoeff_3_6": 1.0,
+    "TorqueMaxCoeff_3_6": 0.61,
+    "TrqAftMaxCoeff_3_6": 1.0,
+    "ThrustMaxCoeff_4_0": 0.45,
+    "ThrAftMaxCoeff_4_0": 1.0,
+    "TorqueMaxCoeff_4_0": 0.45,
+    "TrqAftMaxCoeff_4_0": 1.0,
+    "ThrustMaxCoeff_4_1": 0.44,
+    "ThrAftMaxCoeff_4_1": 1.0,
+    "TorqueMaxCoeff_4_1": 0.44,
+    "TrqAftMaxCoeff_4_1": 1.0,
+    "ThrustMaxCoeff_4_2": 0.42,
+    "ThrAftMaxCoeff_4_2": 1.0,
+    "TorqueMaxCoeff_4_2": 0.42,
+    "TrqAftMaxCoeff_4_2": 1.0,
+    "ThrustMaxCoeff_4_3": 0.41,
+    "ThrAftMaxCoeff_4_3": 1.0,
+    "TorqueMaxCoeff_4_3": 0.41,
+    "TrqAftMaxCoeff_4_3": 1.0,
+    "ThrustMaxCoeff_4_4": 0.41,
+    "ThrAftMaxCoeff_4_4": 1.0,
+    "TorqueMaxCoeff_4_4": 0.41,
+    "TrqAftMaxCoeff_4_4": 1.0,
+    "ThrustMaxCoeff_4_5": 0.42,
+    "ThrAftMaxCoeff_4_5": 1.0,
+    "TorqueMaxCoeff_4_5": 0.42,
+    "TrqAftMaxCoeff_4_5": 1.0,
+    "ThrustMaxCoeff_4_6": 0.43,
+    "ThrAftMaxCoeff_4_6": 1.0,
+    "TorqueMaxCoeff_4_6": 0.43,
+    "TrqAftMaxCoeff_4_6": 1.0,
+    "ThrustMaxCoeff_5_0": 0.32,
+    "ThrAftMaxCoeff_5_0": 1.0,
+    "TorqueMaxCoeff_5_0": 0.32,
+    "TrqAftMaxCoeff_5_0": 1.0,
+    "ThrustMaxCoeff_5_1": 0.31,
+    "ThrAftMaxCoeff_5_1": 1.0,
+    "TorqueMaxCoeff_5_1": 0.31,
+    "TrqAftMaxCoeff_5_1": 1.0,
+    "ThrustMaxCoeff_5_2": 0.3,
+    "ThrAftMaxCoeff_5_2": 1.0,
+    "TorqueMaxCoeff_5_2": 0.3,
+    "TrqAftMaxCoeff_5_2": 1.0,
+    "ThrustMaxCoeff_5_3": 0.29,
+    "ThrAftMaxCoeff_5_3": 1.0,
+    "TorqueMaxCoeff_5_3": 0.29,
+    "TrqAftMaxCoeff_5_3": 1.0,
+    "ThrustMaxCoeff_5_4": 0.29,
+    "ThrAftMaxCoeff_5_4": 1.0,
+    "TorqueMaxCoeff_5_4": 0.29,
+    "TrqAftMaxCoeff_5_4": 1.0,
+    "ThrustMaxCoeff_5_5": 0.3,
+    "ThrAftMaxCoeff_5_5": 1.0,
+    "TorqueMaxCoeff_5_5": 0.3,
+    "TrqAftMaxCoeff_5_5": 1.0,
+    "ThrustMaxCoeff_5_6": 0.31,
+    "ThrAftMaxCoeff_5_6": 1.0,
+    "TorqueMaxCoeff_5_6": 0.31,
+    "TrqAftMaxCoeff_5_6": 1.0,
+    "ThrustMaxCoeff_6_0": 0.032,
+    "ThrAftMaxCoeff_6_0": 1.0,
+    "TorqueMaxCoeff_6_0": 0.032,
+    "TrqAftMaxCoeff_6_0": 1.0,
+    "ThrustMaxCoeff_6_1": 0.031,
+    "ThrAftMaxCoeff_6_1": 1.0,
+    "TorqueMaxCoeff_6_1": 0.031,
+    "TrqAftMaxCoeff_6_1": 1.0,
+    "ThrustMaxCoeff_6_2": 0.03,
+    "ThrAftMaxCoeff_6_2": 1.0,
+    "TorqueMaxCoeff_6_2": 0.03,
+    "TrqAftMaxCoeff_6_2": 1.0,
+    "ThrustMaxCoeff_6_3": 0.029,
+    "ThrAftMaxCoeff_6_3": 1.0,
+    "TorqueMaxCoeff_6_3": 0.029,
+    "TrqAftMaxCoeff_6_3": 1.0,
+    "ThrustMaxCoeff_6_4": 0.029,
+    "ThrAftMaxCoeff_6_4": 1.0,
+    "TorqueMaxCoeff_6_4": 0.029,
+    "TrqAftMaxCoeff_6_4": 1.0,
+    "ThrustMaxCoeff_6_5": 0.03,
+    "ThrAftMaxCoeff_6_5": 1.0,
+    "TorqueMaxCoeff_6_5": 0.03,
+    "TrqAftMaxCoeff_6_5": 1.0,
+    "ThrustMaxCoeff_6_6": 0.031,
+    "ThrAftMaxCoeff_6_6": 1.0,
+    "TorqueMaxCoeff_6_6": 0.031,
+    "TrqAftMaxCoeff_6_6": 1.0
+   },
+   "Mode0": {
+    "Throttle": 0.0,
+    "RPM": 0.37,
+    "ThrustMult": 0.04,
+    "TorqueMultMinRpm": 3.0,
+    "TorqueMultMaxRpm": 0.04,
+    "ConsumptionMult": 1.6,
+    "TurbineTimeConstantMult": 1.0
+   },
+   "Mode1": {
+    "Throttle": 0.3,
+    "RPM": 0.6,
+    "ThrustMult": 0.18,
+    "TorqueMultMinRpm": 3.0,
+    "TorqueMultMaxRpm": 0.18,
+    "ConsumptionMult": 1.4,
+    "TurbineTimeConstantMult": 1.0
+   },
+   "Mode2": {
+    "Throttle": 0.5,
+    "RPM": 0.8,
+    "ThrustMult": 0.5,
+    "TorqueMultMinRpm": 3.0,
+    "TorqueMultMaxRpm": 0.5,
+    "ConsumptionMult": 1.2,
+    "TurbineTimeConstantMult": 1.0
+   },
+   "Mode3": {
+    "Throttle": 0.95,
+    "RPM": 0.98734,
+    "ThrustMult": 0.95,
+    "TorqueMultMinRpm": 3.0,
+    "TorqueMultMaxRpm": 0.95,
+    "ConsumptionMult": 1.1,
+    "TurbineTimeConstantMult": 1.0
+   },
+   "Mode4": {
+    "Throttle": 1.0,
+    "RPM": 1.0,
+    "ThrustMult": 1.0,
+    "TorqueMultMinRpm": 3.0,
+    "TorqueMultMaxRpm": 1.0,
+    "ConsumptionMult": 1.0,
+    "TurbineTimeConstantMult": 1.0
+   }
+  },
+  "AutoThrottle": {
+   "HasContorller": false,
+   "ThrottleOmegaPidInputLim": 1000000000.0,
+   "ContorllerKp": 1e-06,
+   "ContorllerKi": 1e-05,
+   "ContorllerImax": 1.0,
+   "ContorllerKd": 1.5e-05,
+   "ContorllerDTau": 0.0208333
+  },
+  "Afterburner": {
+   "IsControllable": false,
+   "Type": 0,
+   "NitroConsumption": 0.0
+  },
+  "Controls": {
+   "hasThrottleControl": true,
+   "hasMagnetoControl": false,
+   "hasRadiatorControl": false,
+   "hasOilRadiatorControl": false,
+   "hasCommonRadiator": true,
+   "hasVtolControl": false,
+   "hasBoosterSwitcher": false,
+   "hasThrustReverseControl": false,
+   "dvVtol": 0.2,
+   "dvThrustRev": 0.2,
+   "vtolToThrottleLim": [
+    0.0,
+    1.1,
+    1.0,
+    1.1
+   ],
+   "requireGearContactForReverseThrust": false,
+   "reverseToThrottleLim": [
+    0.0,
+    1.1,
+    1.0,
+    1.1
+   ],
+   "iasToVtolLim": [
+    0.0,
+    1.0,
+    0.0,
+    1.0
+   ]
+  },
+  "Temperature": {
+   "OilRadiatorAuto": false,
+   "RadiatorAuto": false,
+   "NoIgnitionWaterHeatProducingFactor": 0.15,
+   "NoIgnitionOilHeatProducingFactor": 0.15,
+   "OilRadiatorEffectPower": 0.0,
+   "OilMinRadiatorThermalConductionCoeff": 1.0,
+   "OilMinThermostatThermalConductionCoeff": 0.3,
+   "OilMinLevelThermalConductionCoeff": 0.2,
+   "OilThermalConductionCrossCoeffTable": [
+    0.4,
+    0.2,
+    0.02,
+    0.2
+   ],
+   "OilBoilingTemperature": 360.0,
+   "OilThermostatInertia": 20.0,
+   "OilThermostatSetPoint": 60.0,
+   "DegradationTime_10_5": [
+    180.0,
+    171.0
+   ],
+   "HalfHealthWaterTemperatureToleranceDecrease": 189.0,
+   "HalfHealthOilTemperatureToleranceDecrease": 9.5,
+   "WaterAirDensityPower": 0.0,
+   "OilAirDensityPower": 0.0,
+   "WaterFlowEffectPower": 1.0,
+   "OilFlowEffectPower": 1.0,
+   "WaterPropFlowSpeedCoeff": 1.0,
+   "OilPropFlowSpeedCoeff": 1.0,
+   "WaterTemperatureInertia": 5.09561,
+   "OilTemperatureInertia": 15.086,
+   "HasOil": true,
+   "Mode0": {
+    "Altitude": 1000.0,
+    "RPM": 2000.0,
+    "WaterTemperature": 450.0,
+    "OilTemperature": 50.0001
+   },
+   "Mode1": {
+    "Altitude": 1000.0,
+    "RPM": 7400.0,
+    "WaterTemperature": 620.0,
+    "OilTemperature": 90.0
+   },
+   "Mode2": {
+    "Altitude": 1000.0,
+    "RPM": 7700.0,
+    "WaterTemperature": 695.0,
+    "OilTemperature": 102.0
+   },
+   "Load0": {
+    "WaterTemperature": 550.0,
+    "OilTemperature": 75.0
+   },
+   "Load1": {
+    "WaterTemperature": 600.0,
+    "OilTemperature": 82.0,
+    "WorkTime": 3600.0,
+    "RecoverTime": 90.0
+   },
+   "Load2": {
+    "WaterTemperature": 680.0,
+    "OilTemperature": 100.0,
+    "WorkTime": 1800.0,
+    "RecoverTime": 90.0
+   },
+   "Load3": {
+    "WaterTemperature": 727.0,
+    "OilTemperature": 105.0,
+    "WorkTime": 900.0,
+    "RecoverTime": 60.0
+   },
+   "Load4": {
+    "WaterTemperature": 735.0,
+    "OilTemperature": 110.0,
+    "WorkTime": 300.0,
+    "RecoverTime": 30.0
+   }
+  },
+  "Compressor": {
+   "IsControllable": false,
+   "Type": 3,
+   "NumSteps": 1,
+   "RPM0": 2500.0,
+   "ATA0": 1.0,
+   "RPM1": 7950.0,
+   "ATA1": 2.0,
+   "ExactAltitudes": false,
+   "CompressorOmegaFactorSq": 0.0,
+   "CompressorPressureAtRPM0": 0.3,
+   "Altitude0": 6000.0,
+   "AfterburnerBoostMul0": 1.0,
+   "Power0": 1200.0,
+   "AltitudeConstRPM0": 18300.0,
+   "PowerConstRPM0": 1200.0,
+   "PowerConstRPMCurvature0": 0.5,
+   "Ceiling0": 10000.0,
+   "PowerAtCeiling0": 999.0,
+   "AfterburnerPressureBoost0": 1.0,
+   "AfterburnerManifoldPressure": 2.0,
+   "SpeedManifoldMultiplier": 1.0,
+   "AllowAutoTurboCharger": false,
+   "TurboChargerRPMMin": 0.0,
+   "TurboChargerRPMMaxAllowed": 18250.0,
+   "TurboChargerRPMMax": 25000.0,
+   "TurboChargerTimeConst": 1.0
+  },
+  "Mixer": {
+   "IsControllable": false,
+   "Type": 0,
+   "AltitudePressureToP0": 0.0
+  },
+  "Stages": {
+   "Stage1": {
+    "minTime": 0.5,
+    "maxTime": 1.0,
+    "fromRPM": 0.0,
+    "toRPM": 20.0,
+    "fromSuperchargerRPM": 0.0,
+    "toSuperchargerRPM": 0.0
+   },
+   "Stage2": {
+    "minTime": 2.0,
+    "maxTime": 4.2,
+    "fromRPM": 20.0,
+    "toRPM": 35.0,
+    "fromSuperchargerRPM": 0.0,
+    "toSuperchargerRPM": 0.0
+   },
+   "Stage3": {
+    "minTime": 0.1,
+    "maxTime": 0.2,
+    "fromRPM": 35.0,
+    "toRPM": 120.0,
+    "fromSuperchargerRPM": 0.0,
+    "toSuperchargerRPM": 0.0
+   },
+   "Stage4": {
+    "minTime": 0.5,
+    "maxTime": 1.0,
+    "fromRPM": 120.0,
+    "toRPM": 120.0,
+    "fromSuperchargerRPM": 0.0,
+    "toSuperchargerRPM": 0.0
+   },
+   "Stage5": {
+    "minTime": 0.5,
+    "maxTime": 1.0,
+    "fromRPM": 120.0,
+    "toRPM": 240.0,
+    "fromSuperchargerRPM": 0.0,
+    "toSuperchargerRPM": 0.0
+   }
+  },
+  "FireExtinguisher": {
+   "Num": 0,
+   "UseTime": 0.0,
+   "Power": 0.0,
+   "Automatic": false
+  }
+ },
+ "Engine0": {
+  "Type": 0,
+  "Main": {
+   "FuelSystemNum": 0
+  },
+  "Nozzle0": {
+   "Position": [
+    -3.0,
+    0.0,
+    0.0
+   ],
+   "Direction": [
+    -0.0,
+    0.572939
+   ],
+   "Direction2": [
+    -90.0,
+    2.50423e-08
+   ],
+   "ThrustRatio": 1.0,
+   "ThrustMax": 2147440000.0,
+   "TipPosition": false,
+   "HasThrustVecMainControlsMode": false,
+   "AileronsToThrustDeflection": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ElevatorToThrustDeflection": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "RudderToThrustDeflection": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "VtolToThrustDeflection": [
+    0.0,
+    0.0
+   ],
+   "ReverseToThrustDeflection": [
+    0.0,
+    0.0
+   ],
+   "AileronsToThrust": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "ElevatorToThrust": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "RudderToThrust": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "AirbrakeToThrust": [
+    0.0,
+    0.0
+   ],
+   "VtolToThrust": [
+    0.0,
+    0.0
+   ],
+   "ReverseToThrust": [
+    0.0,
+    0.0
+   ],
+   "FlapsToThrust": [
+    0.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "NozzleAnglesRanges": {
+    "Horizontal": [
+     -180.0,
+     180.0
+    ],
+    "Vertical": [
+     -180.0,
+     180.0
+    ]
+   },
+   "NozzleAnglesAxesWeights": {
+    "Horizontal": {
+     "Ailerons": 1.0,
+     "Elevator": 0.0,
+     "Rudder": 1.0,
+     "Vtol": 0.0,
+     "Reverse": 0.0
+    },
+    "Vertical": {
+     "Ailerons": 0.0,
+     "Elevator": 1.0,
+     "Rudder": 0.0,
+     "Vtol": 1.0,
+     "Reverse": 1.0
+    }
+   }
+  }
+ },
+ "Mass": {
+  "EmptyMass": 4810.0,
+  "MaxFuelMassExternal0": 0.0,
+  "FuelAccumulatorCapacity0": 6.0,
+  "MinimalLoadFactor0": 0.0,
+  "FuelAccumulatorFlowRate0": 2.5,
+  "FuelEngineFlowRate0": 1000000.0,
+  "hasFuelDumping": false,
+  "fuelDumpingRate": -1.0,
+  "MaxNitro": 0.0,
+  "OilMass": 32.25,
+  "AdvancedMass": false,
+  "doesPayloadAffectCOG": false,
+  "SeparateFuelTanks": true,
+  "Takeoff": 8935.0,
+  "CenterOfGravity": [
+   -0.2,
+   0.0,
+   0.0
+  ],
+  "GearDestructionIndSpeed": 320.0,
+  "AirbrakeDestructionIndSpeed": -1.0,
+  "FlapsDestructionIndSpeedP": [
+   0.1,
+   550.0,
+   1.0,
+   350.0
+  ],
+  "Parts": {
+   "tank1_capacity": 64.0,
+   "tank1_system": 0,
+   "tank1_external": false,
+   "tank1_priority": 1,
+   "tank2_capacity": 175.0,
+   "tank2_system": 0,
+   "tank2_external": false,
+   "tank2_priority": 2,
+   "tank3_capacity": 175.0,
+   "tank3_system": 0,
+   "tank3_external": false,
+   "tank3_priority": 2,
+   "tank4_capacity": 64.0,
+   "tank4_system": 0,
+   "tank4_external": false,
+   "tank4_priority": 1,
+   "tank5_capacity": 392.0,
+   "tank5_system": 0,
+   "tank5_external": false,
+   "tank5_priority": 3,
+   "tank6_capacity": 433.0,
+   "tank6_system": 0,
+   "tank6_external": false,
+   "tank6_priority": 4,
+   "engine1_dm": 814.0
+  },
+  "PartsWithSurface": {
+   "tailcontrol_dm": 30.4789,
+   "wingcontrol_r_dm": 5.22553,
+   "wingcontrol_l_dm": 5.22555,
+   "tail_dm": 150.293,
+   "fuse1_dm": 297.483,
+   "cover1_dm": 57.7056,
+   "fuse_dm": 214.103,
+   "wing_r_dm": 60.0,
+   "wing_l_dm": 60.0,
+   "wing1_r_dm": 70.0,
+   "wing1_l_dm": 70.0,
+   "fuse2_dm": 128.745,
+   "fin_dm": 81.1867,
+   "aileron_r_dm": 43.9273,
+   "aileron_l_dm": 43.9273,
+   "wing2_r_dm": 80.0,
+   "wing2_l_dm": 80.0,
+   "stab1_dm": 35.0,
+   "stab2_dm": 35.0,
+   "flap_r_dm": 76.1714,
+   "flap_l_dm": 76.1714,
+   "elevator0_dm": 32.3721,
+   "elevator1_dm": 32.0511,
+   "rudder_dm": 24.38,
+   "spar1_r_dm": 34.0442,
+   "spar1_l_dm": 34.0442,
+   "spar_l_dm": 22.7314,
+   "spar_r_dm": 22.7314,
+   "spar2_r_dm": 32.3319,
+   "spar2_l_dm": 32.3319,
+   "gear_r_dm": 26.6574,
+   "gear_l_dm": 26.6574,
+   "mgun5_dm": 22.2758,
+   "mgun6_dm": 22.2758,
+   "cockpit_control1_dm": 61.1344,
+   "pilot_dm": 34.8043,
+   "mgun4_dm": 22.2758,
+   "mgun3_dm": 22.2758,
+   "gear_c_dm": 19.1337,
+   "mgun2_dm": 22.2758,
+   "mgun1_dm": 22.2758,
+   "armor3_dm": 10.4293,
+   "armor4_dm": 20.4761,
+   "armor1_dm": 10.3375,
+   "airbrake_l_dm": 19.607,
+   "radar1_dm": 13.4553,
+   "armor2_dm": 40.9277,
+   "oil1_dm": 13.0597
+  },
+  "MaxFuelMass": 1303.0,
+  "pilots_mass": 90
+ },
+ "engine_count": 1,
+ "Modif": {
+  "CdMin_Fuse": {
+   "tier": 1,
+   "modClass": "lth"
+  },
+  "structure_str": {
+   "prevModification": "CdMin_Fuse",
+   "tier": 2,
+   "modClass": "lth"
+  },
+  "cd_98": {
+   "prevModification": "structure_str",
+   "tier": 3,
+   "modClass": "lth"
+  },
+  "new_cover": {
+   "prevModification": "cd_98",
+   "tier": 4,
+   "modClass": "lth"
+  },
+  "hydravlic_power": {
+   "tier": 1,
+   "modClass": "lth",
+   "effects": {
+    "aileronBooster": 0.9
+   }
+  },
+  "new_compressor_jet": {
+   "prevModification": "hydravlic_power",
+   "tier": 2,
+   "modClass": "lth"
+  },
+  "hp_105_jet": {
+   "prevModification": "new_compressor_jet",
+   "tier": 3,
+   "modClass": "lth"
+  }
+ },
+ "Guns": {
+  "gunBrowning50_M3.blk": {
+   "ammo_count": 1800,
+   "gun_count": 6,
+   "shell_mass": 0.03965693
+  },
+  "all_ammo_mass": 71
+ },
+ "engines_are_same": true
+}

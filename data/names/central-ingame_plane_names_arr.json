@@ -296,9 +296,19 @@
       "nogap": "B26BMarauder"
     },
     {
+      "id": "b_26b_indonesia_kalong",
+      "name": "\u25e5B-26B Invader",
+      "nogap": "\u25e5B26BInvader"
+    },
+    {
       "id": "b_26c_france",
       "name": "B-26C Marauder",
       "nogap": "B26CMarauder"
+    },
+    {
+      "id": "b_33_indonesia",
+      "name": "\u25e5B-33",
+      "nogap": "\u25e5B33"
     },
     {
       "id": "b_34",
@@ -332,7 +342,7 @@
     },
     {
       "id": "beaufighter_mk1_40mm",
-      "name": "Beaufighter Mk I Prototype (40-mm)",
+      "name": "Beaufighter Mk I Prototype (40 mm)",
       "nogap": "BeaufighterMkIPrototype(40mm)"
     },
     {
@@ -389,6 +399,11 @@
       "id": "bf-109e-3_japan",
       "name": "\u2585Bf 109 E-7",
       "nogap": "\u2585Bf109E7"
+    },
+    {
+      "id": "bf-109e-3_tl",
+      "name": "\u25c6Bf 109 E-3",
+      "nogap": "\u25c6Bf109E3"
     },
     {
       "id": "bf-109e-4",
@@ -886,6 +901,11 @@
       "nogap": "F2A1Buffalo"
     },
     {
+      "id": "f2a-1_nvidia",
+      "name": "F2A-1 Buffalo TD",
+      "nogap": "F2A1BuffaloTD"
+    },
+    {
       "id": "f2a-1_thach",
       "name": "John Thach's F2A-1 Buffalo",
       "nogap": "JohnThach'sF2A1Buffalo"
@@ -1106,6 +1126,11 @@
       "nogap": "FireflyFMkI"
     },
     {
+      "id": "firefly_mk1_thailand",
+      "name": "\u2584Firefly F Mk I",
+      "nogap": "\u2584FireflyFMkI"
+    },
+    {
       "id": "firefly_mk4_netherlands",
       "name": "\u25d8Firefly F.Mk.IV",
       "nogap": "\u25d8FireflyFMkIV"
@@ -1149,6 +1174,11 @@
       "id": "fr_1_fireball",
       "name": "FR-1 Fireball",
       "nogap": "FR1Fireball"
+    },
+    {
+      "id": "fulmar_mk2",
+      "name": "Fulmar Mk.II",
+      "nogap": "FulmarMkII"
     },
     {
       "id": "fury_mk1",
@@ -1254,6 +1284,11 @@
       "id": "fw_190a_5_u14",
       "name": "Fw 190 A-5/U14",
       "nogap": "Fw190A5/U14"
+    },
+    {
+      "id": "fw_190a_8_mistel",
+      "name": "Mistel 2",
+      "nogap": "Mistel2"
     },
     {
       "id": "fw_190f_8_hungary",
@@ -1841,6 +1876,11 @@
       "nogap": "IAR81C"
     },
     {
+      "id": "iar_81c_db_605",
+      "name": "IAR-81C (DB 605)",
+      "nogap": "IAR81C(DB605)"
+    },
+    {
       "id": "il-10",
       "name": "IL-10",
       "nogap": "IL10"
@@ -2064,6 +2104,11 @@
       "id": "ju-88c-6",
       "name": "Ju 88 C-6",
       "nogap": "Ju88C6"
+    },
+    {
+      "id": "ju_88g_1_mistel",
+      "name": "Mistel 2",
+      "nogap": "Mistel2"
     },
     {
       "id": "ki-27_otsu",
@@ -2341,6 +2386,11 @@
       "nogap": "Ki87"
     },
     {
+      "id": "ki_93_1_ko",
+      "name": "Ki-93-I Ko",
+      "nogap": "Ki93IKo"
+    },
+    {
       "id": "ki_94_2",
       "name": "Ki-94-II",
       "nogap": "Ki94II"
@@ -2497,8 +2547,8 @@
     },
     {
       "id": "leo_451_late",
-      "name": "LeO 451 late",
-      "nogap": "LeO451late"
+      "name": "LeO 451 Late",
+      "nogap": "LeO451Late"
     },
     {
       "id": "li-2",
@@ -3296,6 +3346,11 @@
       "nogap": "P108Bserie2"
     },
     {
+      "id": "p_35a",
+      "name": "P-35A",
+      "nogap": "P35A"
+    },
+    {
       "id": "pandora_mk_1",
       "name": "pandora_mk_1",
       "nogap": "pandora_mk_1"
@@ -3481,6 +3536,11 @@
       "nogap": "VLPy\u00f6rremyrsky"
     },
     {
+      "id": "r_38_belgium",
+      "name": "\u2584R-38",
+      "nogap": "\u2584R38"
+    },
+    {
       "id": "re_2000_ga",
       "name": "Re.2000 G.A.",
       "nogap": "Re2000GA"
@@ -3642,6 +3702,11 @@
     },
     {
       "id": "sb2c_5_france",
+      "name": "\u2584SB2C-5 Helldiver",
+      "nogap": "\u2584SB2C5Helldiver"
+    },
+    {
+      "id": "sb2c_5_greece",
       "name": "\u2584SB2C-5 Helldiver",
       "nogap": "\u2584SB2C5Helldiver"
     },
@@ -3851,6 +3916,11 @@
       "nogap": "SPADSXIII"
     },
     {
+      "id": "spad_13_event",
+      "name": "SPAD S.XIII",
+      "nogap": "SPADSXIII"
+    },
+    {
       "id": "spitfire_f22",
       "name": "Spitfire F Mk 22",
       "nogap": "SpitfireFMk22"
@@ -3907,8 +3977,8 @@
     },
     {
       "id": "spitfire_lf_mk9c_cw_greece",
-      "name": "\u2583Spitfire LF Mk IXc (CW)",
-      "nogap": "\u2583SpitfireLFMkIXc(CW)"
+      "name": "\u2584Spitfire LF Mk IXc (CW)",
+      "nogap": "\u2584SpitfireLFMkIXc(CW)"
     },
     {
       "id": "spitfire_lf_mk9e_iaf",
@@ -4157,33 +4227,33 @@
     },
     {
       "id": "tu-2",
-      "name": "Tu-2S",
-      "nogap": "Tu2S"
+      "name": "Tu-2S (7 series) factory No.23",
+      "nogap": "Tu2S(7series)factoryNo23"
     },
     {
       "id": "tu-2_early",
-      "name": "Tu-2",
-      "nogap": "Tu2"
+      "name": "Tu-2 (6 series) factory No.166",
+      "nogap": "Tu2(6series)factoryNo166"
     },
     {
       "id": "tu-2_postwar",
-      "name": "Tu-2S-44",
-      "nogap": "Tu2S44"
+      "name": "Tu-2S (1 series) factory No.166",
+      "nogap": "Tu2S(1series)factoryNo166"
     },
     {
       "id": "tu-2_postwar_china",
-      "name": "\u2417Tu-2S-44",
-      "nogap": "\u2417Tu2S44"
+      "name": "\u2417Tu-2S (1 series) factory No.166",
+      "nogap": "\u2417Tu2S(1series)factoryNo166"
     },
     {
       "id": "tu-2_postwar_late",
-      "name": "Tu-2S-59",
-      "nogap": "Tu2S59"
+      "name": "Tu-2S (8 series) factory No.39",
+      "nogap": "Tu2S(8series)factoryNo39"
     },
     {
       "id": "tu-2_postwar_late_hungary",
-      "name": "\u25d4Tu-2S-59",
-      "nogap": "\u25d4Tu2S59"
+      "name": "\u25d4Tu-2S (8 series) factory No.39",
+      "nogap": "\u25d4Tu2S(8series)factoryNo39"
     },
     {
       "id": "tu_4",
@@ -4600,6 +4670,11 @@
       "nogap": "\uf059A4NSkyhawkII(Ayit)"
     },
     {
+      "id": "a_4ptm_malaysia",
+      "name": "\u2584A-4PTM Skyhawk",
+      "nogap": "\u2584A4PTMSkyhawk"
+    },
+    {
       "id": "a_5c",
       "name": "A-5C",
       "nogap": "A5C"
@@ -4620,9 +4695,19 @@
       "nogap": "A7ECorsairII"
     },
     {
+      "id": "a_7e_greece",
+      "name": "\u2584A-7E Corsair II",
+      "nogap": "\u2584A7ECorsairII"
+    },
+    {
       "id": "a_7e_thailand",
       "name": "\u2584A-7E Corsair II",
       "nogap": "\u2584A7ECorsairII"
+    },
+    {
+      "id": "a_7h_greece",
+      "name": "\u2584A-7H Corsair II",
+      "nogap": "\u2584A7HCorsairII"
     },
     {
       "id": "a_7k",
@@ -4678,6 +4763,11 @@
       "id": "arado-234c-3",
       "name": "Ar 234 C-3",
       "nogap": "Ar234C3"
+    },
+    {
+      "id": "arado_234b_2_mt",
+      "name": "Ar 234 B-2 (WB 151)",
+      "nogap": "Ar234B2(WB151)"
     },
     {
       "id": "ariete",
@@ -4770,6 +4860,16 @@
       "nogap": "BuccaneerS2B"
     },
     {
+      "id": "ca_27_mk32_malaysia",
+      "name": "\u2584CA-27 Sabre Mk.32",
+      "nogap": "\u2584CA27SabreMk32"
+    },
+    {
+      "id": "ca_27_mk32_raaf",
+      "name": "\u2584CA-27 Sabre Mk.32",
+      "nogap": "\u2584CA27SabreMk32"
+    },
+    {
       "id": "canberra_bimk6",
       "name": "Canberra B (I) Mk 6",
       "nogap": "CanberraB(I)Mk6"
@@ -4781,8 +4881,8 @@
     },
     {
       "id": "cf_188a_canada",
-      "name": "CF-188A",
-      "nogap": "CF188A"
+      "name": "CF-188A Hornet",
+      "nogap": "CF188AHornet"
     },
     {
       "id": "dh_110_sea_vixen",
@@ -5095,6 +5195,11 @@
       "nogap": "\u2584F84G26REThunderjet"
     },
     {
+      "id": "f-84g_greece",
+      "name": "\u2584F-84G-16-RE Thunderjet",
+      "nogap": "\u2584F84G16REThunderjet"
+    },
+    {
       "id": "f-84g_italy",
       "name": "\u2584F-84G-21-RE Thunderjet",
       "nogap": "\u2584F84G21REThunderjet"
@@ -5270,6 +5375,16 @@
       "nogap": "F101CVoodoo"
     },
     {
+      "id": "f_102a_greece",
+      "name": "\u2584F-102A \"Delta Dagger\"",
+      "nogap": "\u2584F102A\"DeltaDagger\""
+    },
+    {
+      "id": "f_102a_late",
+      "name": "F-102A \"Delta Dagger\"",
+      "nogap": "F102A\"DeltaDagger\""
+    },
+    {
       "id": "f_106a_1972",
       "name": "F-106A \"Six Shooter\"",
       "nogap": "F106A\"SixShooter\""
@@ -5281,8 +5396,8 @@
     },
     {
       "id": "f_111c_raaf",
-      "name": "F-111C Aardvark",
-      "nogap": "F111CAardvark"
+      "name": "\u2584F-111C Aardvark",
+      "nogap": "\u2584F111CAardvark"
     },
     {
       "id": "f_111f",
@@ -5315,6 +5430,11 @@
       "nogap": "F14DSuperTomcat"
     },
     {
+      "id": "f_14d_vf_11",
+      "name": "F-14D (VF-11) Super Tomcat",
+      "nogap": "F14D(VF11)SuperTomcat"
+    },
+    {
       "id": "f_15a",
       "name": "F-15A Eagle",
       "nogap": "F15AEagle"
@@ -5345,9 +5465,19 @@
       "nogap": "F15EStrikeEagle"
     },
     {
+      "id": "f_15ex",
+      "name": "F-15EX Eagle II",
+      "nogap": "F15EXEagleII"
+    },
+    {
       "id": "f_15i_raam",
       "name": "F-15I Ra\u2019am",
       "nogap": "F15IRa\u2019am"
+    },
+    {
+      "id": "f_15ia",
+      "name": "F-15IA Ra\u2019am II",
+      "nogap": "F15IARa\u2019amII"
     },
     {
       "id": "f_15j",
@@ -5415,9 +5545,19 @@
       "nogap": "F16AJFightingFalcon"
     },
     {
+      "id": "f_16am_block_20_mlu_netherlands",
+      "name": "\u25d8F-16AM Block 20 MLU Fighting Falcon",
+      "nogap": "\u25d8F16AMBlock20MLUFightingFalcon"
+    },
+    {
       "id": "f_16am_block_20_mlu_norway",
       "name": "\u25e2F-16AM Block 20 MLU Fighting Falcon",
       "nogap": "\u25e2F16AMBlock20MLUFightingFalcon"
+    },
+    {
+      "id": "f_16bm_indonesia",
+      "name": "f_16bm_indonesia",
+      "nogap": "f_16bm_indonesia"
     },
     {
       "id": "f_16c_block_40_barak_2",
@@ -5455,19 +5595,69 @@
       "nogap": "F16ISufa"
     },
     {
+      "id": "f_16xl",
+      "name": "F-16XL-1",
+      "nogap": "F16XL1"
+    },
+    {
       "id": "f_20a",
       "name": "F-20A Tigershark",
       "nogap": "F20ATigershark"
     },
     {
       "id": "f_2a",
-      "name": "F-2A",
-      "nogap": "F2A"
+      "name": "F-2A Viper Zero",
+      "nogap": "F2AViperZero"
     },
     {
       "id": "f_2a_adtw",
-      "name": "F-2A ADTW",
-      "nogap": "F2AADTW"
+      "name": "F-2A ADTW Viper Zero",
+      "nogap": "F2AADTWViperZero"
+    },
+    {
+      "id": "f_35a",
+      "name": "F-35A",
+      "nogap": "F35A"
+    },
+    {
+      "id": "f_35a_finland",
+      "name": "\u2584F-35A",
+      "nogap": "\u2584F35A"
+    },
+    {
+      "id": "f_35a_germany",
+      "name": "\u25c4F-35A",
+      "nogap": "\u25c4F35A"
+    },
+    {
+      "id": "f_35a_italy",
+      "name": "\u2584F-35A",
+      "nogap": "\u2584F35A"
+    },
+    {
+      "id": "f_35a_japan",
+      "name": "\u2585F-35A",
+      "nogap": "\u2585F35A"
+    },
+    {
+      "id": "f_35a_netherlands",
+      "name": "\u25d8F-35A",
+      "nogap": "\u25d8F35A"
+    },
+    {
+      "id": "f_35a_raaf",
+      "name": "\u2584F-35A",
+      "nogap": "\u2584F35A"
+    },
+    {
+      "id": "f_35i_adir",
+      "name": "F-35I Adir",
+      "nogap": "F35IAdir"
+    },
+    {
+      "id": "f_4e_aup_greece",
+      "name": "\u2584F-4E AUP Phantom II",
+      "nogap": "\u2584F4EAUPPhantomII"
     },
     {
       "id": "f_4e_event",
@@ -5475,9 +5665,19 @@
       "nogap": "F4EPhantomII"
     },
     {
+      "id": "f_4f_kws_lv_wtd61",
+      "name": "\u25c4F-4F KWS LV (ICE) Phantom II WTD61",
+      "nogap": "\u25c4F4FKWSLV(ICE)PhantomIIWTD61"
+    },
+    {
       "id": "f_6c_pakistan",
       "name": "\u2584F-6C",
       "nogap": "\u2584F6C"
+    },
+    {
+      "id": "f_86em_greece",
+      "name": "\u2584F-86E(M)",
+      "nogap": "\u2584F86E(M)"
     },
     {
       "id": "fa_18a",
@@ -5523,6 +5723,11 @@
       "id": "fa_18c_switzerland",
       "name": "\u25ccF/A-18C Hornet",
       "nogap": "\u25ccF/A18CHornet"
+    },
+    {
+      "id": "fa_18d_late",
+      "name": "F/A-18D Hornet",
+      "nogap": "F/A18DHornet"
     },
     {
       "id": "fa_18d_late_malaysia",
@@ -5645,6 +5850,16 @@
       "nogap": "\u25e5Hawk209"
     },
     {
+      "id": "hawk_t1a",
+      "name": "Hawk T Mk 1A (Fuselage Replacement Programme)",
+      "nogap": "HawkTMk1A(FuselageReplacementProgramme)"
+    },
+    {
+      "id": "hawk_t1a_early",
+      "name": "Hawk T Mk 1A",
+      "nogap": "HawkTMk1A"
+    },
+    {
       "id": "he-162a-1",
       "name": "He 162 A-1",
       "nogap": "He162A1"
@@ -5731,38 +5946,53 @@
     },
     {
       "id": "j_10a",
-      "name": "J-10A (Early)",
-      "nogap": "J10A(Early)"
+      "name": "J-10A (Early) Vigorous Dragon",
+      "nogap": "J10A(Early)VigorousDragon"
     },
     {
       "id": "j_10c",
-      "name": "J-10C",
-      "nogap": "J10C"
+      "name": "J-10C Vigorous Dragon",
+      "nogap": "J10CVigorousDragon"
     },
     {
       "id": "j_11",
-      "name": "J-11",
-      "nogap": "J11"
+      "name": "J-11 Responsive Dragon",
+      "nogap": "J11ResponsiveDragon"
     },
     {
       "id": "j_11a",
-      "name": "J-11A",
-      "nogap": "J11A"
+      "name": "J-11A Responsive Dragon",
+      "nogap": "J11AResponsiveDragon"
     },
     {
       "id": "j_11b",
-      "name": "J-11B",
-      "nogap": "J11B"
+      "name": "J-11B Responsive Dragon",
+      "nogap": "J11BResponsiveDragon"
+    },
+    {
+      "id": "j_15",
+      "name": "J-15 Flying Shark",
+      "nogap": "J15FlyingShark"
     },
     {
       "id": "j_15t",
-      "name": "J-15T",
-      "nogap": "J15T"
+      "name": "J-15T Flying Shark",
+      "nogap": "J15TFlyingShark"
+    },
+    {
+      "id": "j_16",
+      "name": "J-16 Hidden Dragon",
+      "nogap": "J16HiddenDragon"
     },
     {
       "id": "j_22m1a",
       "name": "J-22M1A",
       "nogap": "J22M1A"
+    },
+    {
+      "id": "j_35",
+      "name": "J-35 Blue Shark",
+      "nogap": "J35BlueShark"
     },
     {
       "id": "j_7_mk2",
@@ -6256,8 +6486,8 @@
     },
     {
       "id": "mig-9_late_china",
-      "name": "\u2417MiG-9 late",
-      "nogap": "\u2417MiG9late"
+      "name": "\u2417MiG-9 Late",
+      "nogap": "\u2417MiG9Late"
     },
     {
       "id": "mig-9_ussr",
@@ -6355,9 +6585,19 @@
       "nogap": "MiG29(913)"
     },
     {
+      "id": "mig_29k_india",
+      "name": "\u2584MiG-29K",
+      "nogap": "\u2584MiG29K"
+    },
+    {
       "id": "mig_29kr_9_41r",
-      "name": "MiG-29K (9-41R)",
-      "nogap": "MiG29K(941R)"
+      "name": "MiG-29KR (9-41R)",
+      "nogap": "MiG29KR(941R)"
+    },
+    {
+      "id": "mig_29m2_egypt",
+      "name": "\u2584MiG-29M2",
+      "nogap": "\u2584MiG29M2"
     },
     {
       "id": "mig_29m_9_15",
@@ -6380,6 +6620,16 @@
       "nogap": "MiG29SMT(919)"
     },
     {
+      "id": "mig_35",
+      "name": "MiG-35",
+      "nogap": "MiG35"
+    },
+    {
+      "id": "mirage_2000_5eg_mk2_greece",
+      "name": "\u2584Mirage 2000-5EG",
+      "nogap": "\u2584Mirage20005EG"
+    },
+    {
       "id": "mirage_2000_5ei",
       "name": "\u2417Mirage 2000-5Ei",
       "nogap": "\u2417Mirage20005Ei"
@@ -6393,6 +6643,11 @@
       "id": "mirage_2000_5f_missile_test",
       "name": "Mirage 2000-5F",
       "nogap": "Mirage20005F"
+    },
+    {
+      "id": "mirage_2000_9ead_uae",
+      "name": "\u2584Mirage 2000-9EAD",
+      "nogap": "\u2584Mirage20009EAD"
     },
     {
       "id": "mirage_2000c_s4",
@@ -6458,6 +6713,11 @@
       "id": "mirage_f1c_200",
       "name": "Mirage F1C-200",
       "nogap": "MirageF1C200"
+    },
+    {
+      "id": "mirage_f1cg_greece",
+      "name": "\u2584Mirage F1CG",
+      "nogap": "\u2584MirageF1CG"
     },
     {
       "id": "mirage_f1ct",
@@ -6535,6 +6795,11 @@
       "nogap": "Q5A"
     },
     {
+      "id": "q_5d",
+      "name": "Q-5D",
+      "nogap": "Q5D"
+    },
+    {
       "id": "q_5l",
       "name": "Q-5L",
       "nogap": "Q5L"
@@ -6558,6 +6823,11 @@
       "id": "rafale_c_f3",
       "name": "Rafale C F3-R",
       "nogap": "RafaleCF3R"
+    },
+    {
+      "id": "rafale_eg_greece",
+      "name": "\u2584Rafale EG",
+      "nogap": "\u2584RafaleEG"
     },
     {
       "id": "rafale_m_f3r",
@@ -6650,6 +6920,11 @@
       "nogap": "J35DDraken"
     },
     {
+      "id": "saab_j35j",
+      "name": "J35J Draken",
+      "nogap": "J35JDraken"
+    },
+    {
       "id": "saab_j35xs",
       "name": "Saab J35XS Draken",
       "nogap": "SaabJ35XSDraken"
@@ -6673,6 +6948,11 @@
       "id": "saab_ja37di_f21",
       "name": "JA37DI Viggen F21",
       "nogap": "JA37DIViggenF21"
+    },
+    {
+      "id": "saab_jas39_pre_serie",
+      "name": "JAS39 (39-5 pre-serie)",
+      "nogap": "JAS39(395preserie)"
     },
     {
       "id": "saab_jas39a",
@@ -6730,6 +7010,11 @@
       "nogap": "ScimitarFMk1"
     },
     {
+      "id": "se_203",
+      "name": "SE.203 Aquilon 203",
+      "nogap": "SE203Aquilon203"
+    },
+    {
       "id": "sea_harrier_fa2",
       "name": "Sea Harrier FA 2",
       "nogap": "SeaHarrierFA2"
@@ -6776,18 +7061,18 @@
     },
     {
       "id": "so_4050_vautour_2n",
-      "name": "S.O.4050 Vautour IIN",
-      "nogap": "SO4050VautourIIN"
+      "name": "S.O.4050 Vautour IIN 'Classique' (V2N)",
+      "nogap": "SO4050VautourIIN'Classique'(V2N)"
     },
     {
       "id": "so_4050_vautour_2n_iaf",
-      "name": "\uf059Vautour IIN",
-      "nogap": "\uf059VautourIIN"
+      "name": "\uf059Vautour IIN 'Classique' (V2N)",
+      "nogap": "\uf059VautourIIN'Classique'(V2N)"
     },
     {
       "id": "so_4050_vautour_2n_late",
-      "name": "S.O.4050 Vautour IIN (Late)",
-      "nogap": "SO4050VautourIIN(Late)"
+      "name": "S.O.4050 Vautour IIN 'Monobloc' (V2-1N)",
+      "nogap": "SO4050VautourIIN'Monobloc'(V21N)"
     },
     {
       "id": "strikemaster_mk88",
@@ -6820,6 +7105,11 @@
       "nogap": "Su9"
     },
     {
+      "id": "su_15tm",
+      "name": "Su-15TM",
+      "nogap": "Su15TM"
+    },
+    {
       "id": "su_17m2",
       "name": "Su-17M2",
       "nogap": "Su17M2"
@@ -6848,6 +7138,11 @@
       "id": "su_22m4_de_wtd61",
       "name": "\u25c4Su-22M4 WTD61",
       "nogap": "\u25c4Su22M4WTD61"
+    },
+    {
+      "id": "su_22m4_iriaf",
+      "name": "\u2584Su-22M4",
+      "nogap": "\u2584Su22M4"
     },
     {
       "id": "su_22um3k",
@@ -6933,6 +7228,11 @@
       "id": "su_34",
       "name": "Su-34",
       "nogap": "Su34"
+    },
+    {
+      "id": "su_35s",
+      "name": "Su-35S",
+      "nogap": "Su35S"
     },
     {
       "id": "super_etendard_97",
