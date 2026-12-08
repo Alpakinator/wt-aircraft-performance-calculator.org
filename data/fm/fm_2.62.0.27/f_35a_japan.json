@@ -848,11 +848,11 @@
    "shell_mass": 0.185
   },
   "countermeasure_split_launcher_jet_maw.blk": {
-   "ammo_count": 60,
+   "ammo_count": 96,
    "gun_count": 2,
    "shell_mass": 0.09
   },
-  "all_ammo_mass": 38
+  "all_ammo_mass": 42
  },
  "engines_are_same": true
 }
